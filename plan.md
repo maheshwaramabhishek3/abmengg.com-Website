@@ -7,7 +7,7 @@ Progress checklist for rebuilding the existing static website as a Flutter Web a
 - Flutter Web only for the first release.
 - Develop and review locally, then replace the live site at `abmengg.com`.
 - Prefer the current GitHub Pages hosting if it is feasible and appropriate for the business site.
-- Keep GitHub Pages tentative; confirm policy suitability before any deployment, while continuing local Flutter work.
+- Keep GitHub Pages tentative for production; an explicitly requested preview is deployed to the personal fork while policy suitability remains unresolved.
 - Port all current pages and content, with a modern professional redesign that retains ABM's brand.
 - New Flutter routes are acceptable; compare hosting and SEO options before choosing deployment details.
 - Prefer clean Flutter URLs such as `/gallery`, rather than hash URLs.
@@ -37,22 +37,22 @@ Progress checklist for rebuilding the existing static website as a Flutter Web a
 - [x] Choose the SEO posture: Flutter-only, with best-effort SEO and crawler/social-preview validation.
 - [x] Record GitHub Pages as the preferred hosting option, subject to feasibility and policy review.
 - [x] Select clean route URLs as the preference.
-- [ ] Choose the hosting provider before building route-specific deployment assumptions.
+- [x] Deploy a GitHub Pages technical preview from the personal fork; keep production hosting undecided pending policy review.
 - [x] Review official GitHub Pages policy language; note that applicability to this business site is unresolved.
-- [x] Decide to keep GitHub Pages tentative and continue local development; do not deploy until policy suitability is confirmed.
-- [ ] Confirm GitHub Pages policy suitability or select another host before deployment.
+- [x] Keep GitHub Pages unapproved for production; deploy only the explicitly requested personal-fork preview while policy suitability remains unresolved.
+- [ ] Confirm GitHub Pages policy suitability or select another host before production deployment.
 - [x] Prototype clean-route loading and refresh locally using static route-entry pages.
-- [ ] Verify clean routes and HTTP status codes on a GitHub Pages preview; use a working fallback or revisit the host.
+- [x] Add per-route static entry pages and verify HTTP 200 for the homepage and all nine clean routes on the personal GitHub Pages preview.
 - [x] Define the public route map for Home, About, Services, Projects, Milestones, Gallery, Updates, Career, and Contact.
 - [x] Add route titles, descriptions, canonical URLs, and Open Graph/Twitter metadata; keep initial static metadata in `web/index.html`.
 
 #### Initial hosting and SEO comparison
 
-Research checked on 2026-12-27; GitHub Pages and clean URLs are preferred, but final feasibility and route strategy remain to be verified.
+Research checked on 2026-12-27; GitHub Pages is deployed as a personal-fork technical preview, but its suitability for production use remains unresolved.
 
 | Option | Flutter route refreshes and custom domain | Fit for this rebuild |
 | --- | --- | --- |
-| GitHub Pages | Already used with the `abmengg.com` CNAME. It serves static build output, but clean Flutter routes need a fallback strategy such as a custom 404 workaround. | Least change to the current setup, but verify its commercial-use policy and route behavior before choosing it. |
+| GitHub Pages | Serves static build output. The fork uses per-route entry pages for clean Flutter routes and omits the source site's `abmengg.com` CNAME. | A working technical preview; verify the commercial-use policy before relying on it for the business site. |
 | Cloudflare Pages | Automatically falls back to root `index.html` for SPA paths when there is no top-level `404.html`. Custom apex domains require the domain to be a Cloudflare zone with nameservers pointed to Cloudflare. | Strong static Flutter candidate if changing DNS nameservers is acceptable. |
 | Netlify | Supports clean SPA routes with a `/*` to `/index.html` rewrite. | Straightforward route fallback; compare domain/DNS and pricing details before selection. |
 | Firebase Hosting | Supports ordered rewrites/redirects in `firebase.json`; offers custom domains, SSL provisioning, and CDN delivery. | Works for static hosting and leaves a path to Firebase services if needs grow, but introduces Firebase project/configuration. |
@@ -67,7 +67,7 @@ Flutter's official Web FAQ says Flutter Web is geared toward app-like experience
 
 **Hosting preference and policy check:** GitHub Pages remains the user's preference if feasible. Its official policy says it is not intended as free hosting for online businesses or websites primarily directed at commercial transactions or SaaS. This site promotes engineering services and invites business inquiries, so applicability is uncertain and should be confirmed before relying on GitHub Pages. No definitive policy determination has been made. If unsuitable, compare Cloudflare Pages, Netlify, and Firebase Hosting.
 
-**Route preference and prototype result:** Use clean URLs. Flutter's Path URL Strategy requires the host to serve `index.html` for app routes; Flutter's local dev server does this, but GitHub Pages has no general SPA rewrite setting. GitHub Pages supports a custom `404.html`, but that is an error page, not a successful rewrite. A disposable Flutter 3.47.9 + `go_router` probe used path URL strategy and static route-entry pages (`/about/index.html`, `/gallery/index.html`). Locally, direct loads and refreshes for `/about/` and `/gallery/` returned HTTP 200, and an unknown path returned 404. The Flutter bootstrap and main JS loaded from the root base path when opened at `/about/`. This proves the static-directory approach locally, not on GitHub Pages itself; test the published preview before adopting it. Do not silently accept broken refreshes or inappropriate HTTP status codes.
+**Route preference and deployment result:** Use clean URLs. Flutter's Path URL Strategy requires the host to serve `index.html` for app routes; GitHub Pages has no general SPA rewrite setting. The Pages workflow copies the Flutter entry point into each route directory and keeps a `404.html` fallback. The published personal-fork preview returns HTTP 200 for the homepage and all nine clean routes, and the `/updates` route was smoke-tested in the browser. This verifies route delivery for the preview, not production policy suitability or route-specific crawler indexing.
 
 Official references:
 
@@ -144,8 +144,8 @@ Official references:
 
 - [ ] Confirm the chosen host supports the `abmengg.com` custom domain and HTTPS.
 - [ ] Prepare a deploy/rollback procedure; the original source backup was removed early at the user's request, so retain a separate rollback snapshot before cutover.
-- [ ] Deploy the approved Flutter Web build to a preview or staging target.
-- [ ] Verify the production build and all routes on the preview target.
+- [x] Deploy a Flutter Web technical preview to GitHub Pages in the personal fork; this is not a production cutover.
+- [x] Verify the release build and HTTP 200 responses for the homepage and all nine routes; smoke-test the homepage and Updates page in a browser.
 - [ ] Replace the live site at `abmengg.com` only after approval.
 - [ ] Verify the live domain, route refreshes, metadata, contact actions, and key pages after cutover.
 - [x] Move the 81 required full-resolution gallery originals and custom-domain file out of `backupfolder/`, then remove the backup as requested.
@@ -181,6 +181,6 @@ Official references:
 - The contact form will use the visitor's configured email app; it will not submit directly to a server.
 - The updates archive is static data. Adding a post to the JSON file requires rebuilding and redeploying the app.
 - The recovered homepage logo and background are optimized copies in `assets/branding/` and `assets/background/`; the original homepage logo was removed from the working tree during backup cleanup but remains in Git history. The founder-note fonts are bundled locally with their OFL licenses.
-- Gallery and Updates show an initial 12 items per category/page and expose Load more controls. Updates embeds load only after a visitor requests a preview; the Contact map embed remains unchanged.
-- Route-specific titles, descriptions, canonical URLs, and social tags are updated by Flutter after startup; the initial HTML carries the homepage metadata. Since the host is undecided and there is no prerendering, route-specific crawler/social-card behavior is not yet verified.
-- The Flutter scaffold, clean-path router, all nine page migrations, and local release build are complete. SEO validation, hosting/provider decisions, preview verification, and production cutover remain pending. No commit or deployment was made.
+- Gallery and Updates show an initial 12 items per category/page and expose Load more controls. Updates cards use inline lazy-loaded Instagram embeds; the Contact map embed remains unchanged.
+- Route-specific titles, descriptions, canonical URLs, and social tags are updated by Flutter after startup; the initial HTML carries the homepage metadata. Since the preview is Flutter-only and has no prerendering, route-specific crawler/social-card behavior remains unverified.
+- The Flutter scaffold, clean-path router, nine page migrations, and personal-fork Pages preview are committed and deployed. GitHub Pages policy suitability for this business site, production hosting, SEO validation, and production cutover remain pending.
