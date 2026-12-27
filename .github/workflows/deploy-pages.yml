@@ -46,6 +46,10 @@ jobs:
 
       - name: Prepare GitHub Pages artifact
         run: |
+          for route in about services projects milestones gallery updates career contact; do
+            mkdir -p "build/web/$route"
+            cp build/web/index.html "build/web/$route/index.html"
+          done
           cp build/web/index.html build/web/404.html
           rm -f build/web/CNAME
 

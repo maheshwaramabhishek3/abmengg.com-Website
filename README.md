@@ -22,4 +22,4 @@ flutter build web --release
 The `dev` branch in the `sudovinay01/abmengg.com-Website` fork deploys through
 the GitHub Actions workflow in `.github/workflows/deploy-pages.yml`. The
 workflow builds with the repository-path base URL, adds a Flutter route
-fallback for GitHub Pages, and omits the source site's custom domain.
+entry page for each clean route, and omits the source site's custom domain.
