@@ -31,5 +31,12 @@ This file provides guidance for using GitHub Copilot in this project.
 - If Copilot suggestions cause errors, check for syntax issues and validate file paths.
 - Undo changes if needed and re-request with more specific instructions.
 
+## Flutter and Dart
+- Apply these rules only when working on Flutter or Dart code; they do not change this website's HTML, CSS, or JavaScript workflow.
+- After changing a `.dart` file under `lib/`, proactively connect to the running app through the Dart MCP server and trigger hot reload for UI or simple method changes.
+- Use hot restart when changes affect fundamental logic, state initialization (such as `initState`), global or static state, or `main()`.
+- Do not trigger hot reload or restart for files outside `lib/` (including tests and examples), or changes limited to comments, documentation, or whitespace.
+- If no app is running or the Dart MCP server cannot perform the reload, report that clearly instead of implying the change was applied.
+
 ---
 For further help, ask Copilot for code samples, explanations, or debugging tips tailored to this project.
