@@ -1,11 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/new-logo-2025.png';
+
+const basePath = import.meta.env.BASE_URL;
 ---
 
 <footer class="site-footer">
 	<div class="container footer-inner">
-		<a class="footer-brand" href="/" aria-label="Vishwakarma ABM Engineering Group home">
+		<a class="footer-brand" href={basePath} aria-label="Vishwakarma ABM Engineering Group home">
 			<Image
 				class="brand-logo"
 				src={logo}
@@ -25,11 +27,11 @@ import logo from '../assets/new-logo-2025.png';
 			<span>Building Dreams, Engineering Excellence.</span>
 		</p>
 		<nav class="footer-nav" aria-label="Footer navigation">
-			<a href="/services/">Services</a>
-			<a href="/about/">About</a>
-			<a href="/gallery/">Gallery</a>
-			<a href="/careers/">Careers</a>
-			<a href="/contact/">Contact</a>
+			<a href={`${basePath}services/`}>Services</a>
+			<a href={`${basePath}about/`}>About</a>
+			<a href={`${basePath}gallery/`}>Gallery</a>
+			<a href={`${basePath}careers/`}>Careers</a>
+			<a href={`${basePath}contact/`}>Contact</a>
 		</nav>
 		<small>© {new Date().getFullYear()} Vishwakarma ABM Engineering Group</small>
 	</div>

@@ -11,6 +11,7 @@
     "check": "astro check",
     "preview": "astro preview",
     "images:generate": "node ./scripts/generate-gallery-assets.mjs",
+    "favicon:generate": "node ./scripts/generate-favicon.mjs",
     "social-card:generate": "node ./scripts/generate-social-card.mjs",
     "astro": "astro"
   },
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }

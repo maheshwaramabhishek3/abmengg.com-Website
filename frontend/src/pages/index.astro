@@ -9,6 +9,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 const description =
 	'Architectural design, structural engineering, and land surveying for homes and businesses in Hyderabad, Telangana.';
+const basePath = import.meta.env.BASE_URL;
 const gallerySlides = gallerySections.flatMap((section) =>
 	section.images.map(({ thumbnail, alt }) => ({ src: thumbnail, alt })),
 );
@@ -60,7 +61,7 @@ const services = [
 					<a class="button button-primary" href="#services">
 						Explore our services <span aria-hidden="true">→</span>
 					</a>
-					<a class="button button-secondary" href="/contact/">
+					<a class="button button-secondary" href={`${basePath}contact/`}>
 						Talk to our team
 					</a>
 				</div>
@@ -112,7 +113,7 @@ const services = [
 							<span class="service-number">{service.number}</span>
 							<h3>{service.title}</h3>
 							<p>{service.description}</p>
-							<a class="button button-primary service-card-cta" href="/contact/">
+							<a class="button button-primary service-card-cta" href={`${basePath}contact/`}>
 								Discuss this service
 							</a>
 						</div>
@@ -152,13 +153,13 @@ const services = [
 						Discover a selection of architectural, surveying, and structural projects
 						from our gallery.
 					</p>
-					<a class="button button-primary" href="/gallery/">
+					<a class="button button-primary" href={`${basePath}gallery/`}>
 						View the full gallery <span aria-hidden="true">→</span>
 					</a>
 				</div>
 
 				<div class="gallery-preview-media">
-					<a class="gallery-preview-link" href="/gallery/" aria-label="Open the project gallery">
+					<a class="gallery-preview-link" href={`${basePath}gallery/`} aria-label="Open the project gallery">
 						<img
 							class="is-visible"
 							data-slideshow-image
@@ -215,7 +216,7 @@ const services = [
 				<h2>Have a project in mind?</h2>
 				<p>Reach out to discuss architectural, structural, or surveying work.</p>
 			</div>
-			<a class="button button-primary" href="/contact/">
+			<a class="button button-primary" href={`${basePath}contact/`}>
 				Contact us
 			</a>
 		</div>

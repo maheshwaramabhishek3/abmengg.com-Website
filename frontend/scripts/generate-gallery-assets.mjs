@@ -126,7 +126,7 @@ for (const section of manifest.sections) {
 
 	for (const entry of entries.filter((item) => item.sectionId === section.id)) {
 		generatedLines.push(
-			`\t\t\t{ source: ${entry.symbol}, thumbnail: ${JSON.stringify(entry.thumbnailUrl)}, alt: ${JSON.stringify(entry.alt)} },`,
+			`\t\t\t{ source: ${entry.symbol}, thumbnail: import.meta.env.BASE_URL + ${JSON.stringify(entry.thumbnailUrl.replace(/^\/+/, ''))}, alt: ${JSON.stringify(entry.alt)} },`,
 		);
 	}
 
