@@ -627,10 +627,11 @@ main#main-content > :last-child {
 
 .footer-inner {
 	display: grid;
-	grid-template-columns: 1fr auto;
-	align-items: center;
-	gap: 1.25rem 2rem;
+	grid-template-columns: 1fr;
+	justify-items: center;
+	gap: 1rem;
 	padding-block: 2rem;
+	text-align: center;
 }
 
 .footer-inner p {
@@ -645,7 +646,9 @@ main#main-content > :last-child {
 
 .footer-nav {
 	display: flex;
+	width: 100%;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 0.65rem 1rem;
 }
 
@@ -671,7 +674,7 @@ main#main-content > :last-child {
 .footer-inner > small {
 	color: #68758a;
 	font-size: 0.75rem;
-	text-align: right;
+	text-align: center;
 }
 
 .site-footer .footer-inner > small {
@@ -943,7 +946,7 @@ main#main-content > :last-child {
 	}
 
 	.footer-inner > small {
-		text-align: left;
+		text-align: center;
 	}
 }
 
