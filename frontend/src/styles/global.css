@@ -28,10 +28,6 @@
 	--color-whatsapp-hover: #075e35;
 	--color-linkedin: #0a66c2;
 	--color-linkedin-hover: #004182;
-	--surface-hero:
-		radial-gradient(ellipse at 86% 20%, rgb(61 112 157 / 13%), transparent 34rem),
-		radial-gradient(ellipse at 0% 100%, rgb(168 107 67 / 5%), transparent 28rem),
-		linear-gradient(125deg, rgb(247 249 252 / 45%) 8%, rgb(232 238 245 / 45%) 100%);
 	--content-width: 1180px;
 }
 
@@ -685,14 +681,17 @@ main#main-content > :last-child {
 	align-items: center;
 	gap: 0.6rem;
 	padding: 0.75rem 1rem;
-	border: 1px solid rgb(255 255 255 / 24%);
+	border: 2px solid var(--color-surface);
 	border-radius: 999px;
 	background: var(--color-blue-dark);
-	box-shadow: 0 0.5rem 1.5rem rgb(20 38 74 / 24%);
+	box-shadow:
+		0 0 0 2px var(--color-blue-dark),
+		0 0.5rem 1.5rem rgb(20 38 74 / 24%);
 	color: #fff;
 	font-size: 0.86rem;
 	font-weight: 700;
 	text-decoration: none;
+	animation: floating-contact-pulse 2s ease infinite;
 	transition:
 		background-color 160ms ease,
 		box-shadow 160ms ease,
@@ -708,7 +707,20 @@ main#main-content > :last-child {
 .floating-contact:hover {
 	transform: translateY(-2px);
 	background: var(--color-blue);
-	box-shadow: 0 0.75rem 1.75rem rgb(20 38 74 / 28%);
+	box-shadow:
+		0 0 0 2px var(--color-blue-dark),
+		0 0.75rem 1.75rem rgb(20 38 74 / 28%);
+}
+
+@keyframes floating-contact-pulse {
+	0%,
+	100% {
+		scale: 1;
+	}
+
+	50% {
+		scale: 1.08;
+	}
 }
 
 @media (max-width: 900px) {
@@ -757,6 +769,10 @@ main#main-content > :last-child {
 	}
 
 	.mobile-nav-dialog::backdrop {
+		animation: none;
+	}
+
+	.floating-contact {
 		animation: none;
 	}
 }
