@@ -70,7 +70,48 @@ body {
 }
 
 #main-content > section.container.services-content:not(.track-record):not(.hero) {
+	background-color: transparent;
 	padding-bottom: 1.5rem;
+}
+
+#main-content > section.container.about-content:not(.track-record):not(.hero) {
+	background-color: transparent;
+	padding-bottom: 1.5rem;
+}
+
+#main-content > section.container.careers-content:not(.track-record):not(.hero) {
+	background-color: transparent;
+	padding-bottom: 0;
+}
+
+#main-content > section.container.contact-content:not(.track-record):not(.hero) {
+	background-color: transparent;
+	padding-bottom: 0;
+}
+
+#main-content > .container.gallery-content {
+	background-color: transparent;
+}
+
+#main-content > .page-intro {
+	margin-block: 0;
+	padding-block: 0.5rem;
+}
+
+#main-content > .page-intro > .container {
+	border-radius: 0.75rem;
+}
+
+#main-content > .page-intro > .container > .eyebrow {
+	margin: 0 0 0.5rem;
+}
+
+#main-content > .page-intro > .container > h1 {
+	margin: 0 0 0.5rem;
+}
+
+#main-content > .page-intro > .container > p:last-child {
+	margin: 0;
 }
 
 a {
