@@ -421,6 +421,53 @@ summary {
 	display: none;
 }
 
+.mobile-header-actions {
+	display: none;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.mobile-updates-link {
+	position: relative;
+	display: inline-flex;
+	width: 3rem;
+	height: 3rem;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid transparent;
+	border-radius: 0.4rem;
+	background: var(--color-surface-cool);
+	color: var(--color-blue-dark);
+	text-decoration: none;
+	transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.mobile-updates-dot {
+	position: absolute;
+	top: 0.35rem;
+	right: 0.35rem;
+	width: 0.65rem;
+	height: 0.65rem;
+	border: 2px solid var(--color-surface-cool);
+	border-radius: 50%;
+	background: #e53935;
+}
+
+.mobile-updates-link:hover {
+	transform: translateY(-1px);
+	background: var(--color-surface-soft);
+}
+
+.mobile-updates-link[aria-current='page'] {
+	border-color: var(--color-blue);
+	background: var(--color-surface-soft);
+}
+
+.mobile-updates-link svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
 .mobile-nav-dialog {
 	position: fixed;
 	inset: 0;
@@ -681,6 +728,10 @@ main#main-content > :last-child {
 
 	.mobile-nav-toggle {
 		display: inline-flex;
+	}
+
+	.mobile-header-actions {
+		display: flex;
 	}
 
 	.footer-inner {

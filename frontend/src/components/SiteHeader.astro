@@ -87,28 +87,39 @@ const languages = [
 			Get in touch
 		</a>
 
-		<button
-			class="button button-primary mobile-nav-toggle"
-			type="button"
-			aria-label="Open navigation menu"
-			aria-controls="mobile-nav-dialog"
-			aria-haspopup="dialog"
-			aria-expanded="false"
-		>
-			<svg
-				viewBox="0 0 24 24"
-				width="20"
-				height="20"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="2"
-				stroke-linecap="round"
-				aria-hidden="true"
-				focusable="false"
+		<div class="mobile-header-actions">
+			<a
+				class="mobile-updates-link"
+				href={`${basePath}updates/`}
+				aria-label="Updates"
+				aria-current={currentPath === '/updates' ? 'page' : undefined}
 			>
-				<path d="M3 6h18M3 12h18M3 18h18" />
-			</svg>
-		</button>
+				<NavigationIcon kind="updates" />
+				<span class="mobile-updates-dot" aria-hidden="true"></span>
+			</a>
+			<button
+				class="button button-primary mobile-nav-toggle"
+				type="button"
+				aria-label="Open navigation menu"
+				aria-controls="mobile-nav-dialog"
+				aria-haspopup="dialog"
+				aria-expanded="false"
+			>
+				<svg
+					viewBox="0 0 24 24"
+					width="20"
+					height="20"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path d="M3 6h18M3 12h18M3 18h18" />
+				</svg>
+			</button>
+		</div>
 
 		<dialog class="mobile-nav-dialog" id="mobile-nav-dialog" aria-labelledby="mobile-nav-title">
 			<div class="mobile-nav-panel">
