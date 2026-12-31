@@ -1,4 +1,6 @@
 ---
+import LinkedInIcon from '../components/LinkedInIcon.astro';
+import ContactIcon from '../components/ContactIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
@@ -22,57 +24,56 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			<article class="contact-card contact-details">
 				<p class="eyebrow"><span></span> Get in touch</p>
 				<h2>Vishwakarma ABM Engineering Group</h2>
-				<address>
+				<address class="address-line">
+					<ContactIcon kind="location" />
 					Sahabhavana Township, Anand Nagar,<br />
 					Nagole, Hyderabad, Telangana - 500068
 				</address>
 				<div class="contact-methods">
 					<div>
 						<h3>Phone</h3>
-						<a href="tel:+918074395383">+91 80743 95383</a>
-						<a href="tel:+918121333023">+91 81213 33023</a>
+						<a href="tel:+918074395383"><ContactIcon kind="phone" /> +91 80743 95383</a>
+						<a href="tel:+918121333023"><ContactIcon kind="phone" /> +91 81213 33023</a>
 					</div>
 					<div>
 						<h3>Email</h3>
 						<a href="mailto:vishwakarmaabmgroups@gmail.com">
+							<ContactIcon kind="email" />
 							vishwakarmaabmgroups@gmail.com
 						</a>
 					</div>
-					<div>
-						<h3>Registration</h3>
-						<p>UDYAM-TS-09-0106608</p>
-					</div>
 				</div>
-				<a
-					class="button button-primary"
-					href="https://wa.me/c/918074395383"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					View catalogue on WhatsApp <span aria-hidden="true">↗</span>
-				</a>
+				<div class="contact-actions">
+					<a
+						class="button button-primary"
+						href="https://wa.me/c/918074395383"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<ContactIcon kind="whatsapp" />
+						View catalogue on WhatsApp
+					</a>
+					<a
+						class="button button-secondary"
+						href="https://in.linkedin.com/in/abhishek-maheshwaram-1b8a31121"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<LinkedInIcon />
+						Connect on LinkedIn
+					</a>
+				</div>
 			</article>
 
-			<aside class="message-card">
-				<p class="eyebrow"><span></span> Send a message</p>
-				<h2>Choose the easiest way to reach us.</h2>
-				<p>
-					This static site does not submit contact forms. Email or call us directly and
-					include a short description of the work you need.
-				</p>
-				<a href="mailto:vishwakarmaabmgroups@gmail.com">Email the team <span aria-hidden="true">↗</span></a>
-				<a href="tel:+918074395383">Call +91 80743 95383 <span aria-hidden="true">↗</span></a>
-			</aside>
-		</div>
-
-		<div class="map-frame">
-			<iframe
-				title="Map showing Vishwakarma ABM Engineering Group in Nagole, Hyderabad"
-				src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.7150661030684!2d78.57819490697729!3d17.36750748167221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zMTfCsDIyJzAzLjAiTiA3OMKwMzQnNDEuNSJF!5e0!3m2!1sen!2sin!4v1707041171599!5m2!1sen!2sin&title=Vishwakarma%20ABM%20Engineering%20Group&markers=color:red%7Clabel:VABM%7C17.36750748167221,78.57819490697729"
-				loading="lazy"
-				referrerpolicy="no-referrer-when-downgrade"
-				allowfullscreen
-			></iframe>
+			<div class="map-frame">
+				<iframe
+					title="Map showing Vishwakarma ABM Engineering Group in Nagole, Hyderabad"
+					src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.7150661030684!2d78.57819490697729!3d17.36750748167221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zMTfCsDIyJzAzLjAiTiA3OMKwMzQnNDEuNSJF!5e0!3m2!1sen!2sin!4v1707041171599!5m2!1sen!2sin&title=Vishwakarma%20ABM%20Engineering%20Group&markers=color:red%7Clabel:VABM%7C17.36750748167221,78.57819490697729"
+					loading="lazy"
+					referrerpolicy="no-referrer-when-downgrade"
+					allowfullscreen
+				></iframe>
+			</div>
 		</div>
 	</section>
 </SiteLayout>
@@ -112,8 +113,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		gap: 1rem;
 	}
 
-	.contact-card,
-	.message-card {
+	.contact-card {
 		padding: clamp(1.35rem, 3vw, 2rem);
 		border: 1px solid var(--color-border);
 		border-radius: 0.65rem;
@@ -121,8 +121,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		box-shadow: 0 0.75rem 2rem rgb(20 38 74 / 4%);
 	}
 
-	.contact-card h2,
-	.message-card h2 {
+	.contact-card h2 {
 		margin-bottom: 1rem;
 		color: var(--color-blue-dark);
 		font-size: clamp(1.35rem, 2.5vw, 1.8rem);
@@ -134,6 +133,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		color: var(--color-muted);
 		font-style: normal;
 		line-height: 1.7;
+	}
+
+	.address-line {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.55rem;
+	}
+
+	.address-line svg {
+		flex: 0 0 auto;
+		margin-top: 0.2rem;
 	}
 
 	.contact-methods {
@@ -160,69 +170,65 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	}
 
 	.contact-methods a {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.45rem;
 		color: var(--color-blue);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
+	}
+
+	.contact-methods a svg {
+		flex: 0 0 auto;
+		margin-top: 0.1rem;
+	}
+
+	.contact-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
 	}
 
 	.button {
 		display: inline-flex;
 		min-height: 3rem;
 		align-items: center;
+		justify-content: center;
 		gap: 0.7rem;
 		padding: 0.8rem 1.1rem;
+		border: 1px solid transparent;
 		border-radius: 0.38rem;
-		background: var(--color-blue-dark);
-		color: #fff;
 		font-size: 0.87rem;
 		font-weight: 750;
 		text-decoration: none;
+	}
+
+	.button-primary {
+		background: var(--color-blue-dark);
+		color: #fff;
 	}
 
 	.button:hover {
 		background: var(--color-blue);
 	}
 
-	.message-card {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.9rem;
+	.button-secondary {
+		border-color: var(--color-border);
+		background: #fff;
+		color: var(--color-blue-dark);
+	}
+
+	.button-secondary:hover {
 		background: #f3f7fc;
 	}
 
-	.message-card .eyebrow,
-	.message-card h2,
-	.message-card p:not(.eyebrow) {
-		margin-bottom: 0;
-	}
-
-	.message-card p:not(.eyebrow) {
-		color: var(--color-muted);
-		font-size: 0.9rem;
-		line-height: 1.7;
-	}
-
-	.message-card a {
-		display: flex;
-		width: 100%;
-		justify-content: space-between;
-		padding: 0.7rem 0;
-		border-bottom: 1px solid #dce5ef;
-		color: var(--color-blue);
-		font-size: 0.89rem;
-		font-weight: 700;
-		text-decoration: none;
-	}
-
-	.message-card a:hover {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+	.button svg {
+		flex: 0 0 auto;
 	}
 
 	.map-frame {
 		overflow: hidden;
-		margin-top: 1rem;
+		min-height: 30rem;
 		border: 1px solid var(--color-border);
 		border-radius: 0.65rem;
 		background: #e8eef5;
@@ -232,7 +238,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	.map-frame iframe {
 		display: block;
 		width: 100%;
-		height: 25rem;
+		height: clamp(25rem, 40vw, 32rem);
 		border: 0;
 	}
 
@@ -240,6 +246,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		.contact-grid,
 		.contact-methods {
 			grid-template-columns: 1fr;
+		}
+
+		.map-frame {
+			min-height: 0;
 		}
 
 		.map-frame iframe {

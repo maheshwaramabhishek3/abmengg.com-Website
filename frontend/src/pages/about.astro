@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import founderPortrait from '../assets/abhishek-founder.jpg';
+import LinkedInIcon from '../components/LinkedInIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const milestones = [
@@ -187,6 +188,22 @@ const reasons = [
 	title="About | Vishwakarma ABM Engineering Group"
 	description="Learn about Vishwakarma ABM Engineering Group, its founder, mission, and milestones from 2021 onward."
 >
+	<link
+		slot="head"
+		rel="preconnect"
+		href="https://fonts.googleapis.com"
+	/>
+	<link
+		slot="head"
+		rel="preconnect"
+		href="https://fonts.gstatic.com"
+		crossorigin
+	/>
+	<link
+		slot="head"
+		rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Dancing+Script:wght@600;700&display=swap"
+	/>
 	<section class="about-intro">
 		<div class="container">
 			<p class="eyebrow"><span></span> About the group</p>
@@ -195,7 +212,6 @@ const reasons = [
 				Vishwakarma ABM Engineering Group brings architectural design, structural
 				engineering, and land surveying together for clients and projects.
 			</p>
-			<a class="text-link" href="#milestones">Explore our milestones <span aria-hidden="true">↓</span></a>
 		</div>
 	</section>
 
@@ -224,12 +240,13 @@ const reasons = [
 					that meet the real needs of clients.
 				</p>
 				<a
-					class="text-link"
+					class="button button-primary"
 					href="https://in.linkedin.com/in/abhishek-maheshwaram-1b8a31121"
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					Connect on LinkedIn <span aria-hidden="true">↗</span>
+					<LinkedInIcon />
+					Connect on LinkedIn
 				</a>
 			</div>
 		</div>
@@ -292,7 +309,7 @@ const reasons = [
 				</p>
 			</div>
 			<div class="timeline">
-				{milestones.map((milestone) => (
+				{[...milestones].reverse().map((milestone) => (
 					<article class="milestone">
 						<div class="milestone-year">{milestone.year}</div>
 						<div class="milestone-content">
@@ -338,14 +355,6 @@ const reasons = [
 		line-height: 1.6;
 	}
 
-	.text-link {
-		color: var(--color-blue);
-		font-size: 0.9rem;
-		font-weight: 750;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.25em;
-	}
-
 	.about-content {
 		padding-block: 0 clamp(3rem, 6vw, 5rem);
 	}
@@ -376,7 +385,6 @@ const reasons = [
 		object-position: center top;
 	}
 
-	.founder-copy h2,
 	.story-card h2,
 	.section-heading h2 {
 		margin-bottom: 0.85rem;
@@ -384,6 +392,15 @@ const reasons = [
 		font-size: clamp(1.65rem, 3vw, 2.35rem);
 		letter-spacing: -0.05em;
 		line-height: 1.12;
+	}
+
+	.founder-copy h2 {
+		margin-bottom: 0.85rem;
+		color: var(--color-blue-dark);
+		font-family: "Dancing Script", cursive;
+		font-size: clamp(2rem, 3.5vw, 2.75rem);
+		font-weight: 600;
+		line-height: 1.2;
 	}
 
 	.founder-copy > p:not(.eyebrow),
@@ -394,9 +411,35 @@ const reasons = [
 		line-height: 1.8;
 	}
 
-	.founder-copy .text-link {
-		display: inline-block;
-		margin-top: 0.35rem;
+	.founder-copy > p:not(.eyebrow) {
+		font-family: "Caveat", cursive;
+		font-size: 1.3rem;
+		line-height: 1.45;
+	}
+
+	.button {
+		display: inline-flex;
+		min-height: 3rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		margin-top: 0.5rem;
+		padding: 0.85rem 1.15rem;
+		border: 1px solid transparent;
+		border-radius: 0.38rem;
+		font-size: 0.9rem;
+		font-weight: 750;
+		text-decoration: none;
+		transition: background-color 160ms ease;
+	}
+
+	.button-primary {
+		background: var(--color-blue-dark);
+		color: #fff;
+	}
+
+	.button-primary:hover {
+		background: var(--color-blue);
 	}
 
 	.story-grid {

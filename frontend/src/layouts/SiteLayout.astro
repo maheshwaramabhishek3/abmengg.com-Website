@@ -34,6 +34,7 @@ const socialImageUrl = new URL(logo.src, Astro.site);
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={socialImageUrl} />
+		<slot name="head" />
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to content</a>

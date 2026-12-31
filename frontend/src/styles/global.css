@@ -254,17 +254,17 @@ summary {
 	color: var(--color-blue);
 }
 
-.footer-inner > a:not(.footer-brand) {
-	color: var(--color-blue);
-	font-size: 0.87rem;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
-}
-
-.footer-inner small {
+.footer-inner > small {
 	color: #68758a;
 	font-size: 0.75rem;
 	text-align: right;
+}
+
+.footer-registration {
+	display: block;
+	margin-bottom: 0.25rem;
+	color: #68758a;
+	font-size: 0.75rem;
 }
 
 .floating-contact {
@@ -327,7 +327,7 @@ summary {
 		gap: 1rem;
 	}
 
-	.footer-inner small {
+	.footer-inner > small {
 		text-align: left;
 	}
 }

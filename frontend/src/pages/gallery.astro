@@ -1,6 +1,64 @@
 ---
 import { gallerySections } from '../data/gallery';
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const featuredSectionConfig = [
+	{
+		id: 'architectural-design',
+		title: 'Architectural Design',
+		featuredSourceId: 'elevation',
+		gallerySourceIds: ['abmc', 'elevation'],
+	},
+	{
+		id: 'structural-engineering',
+		title: 'Structural Engineering',
+		featuredSourceId: 'structural',
+		gallerySourceIds: ['structural'],
+	},
+	{
+		id: 'land-surveying',
+		title: 'Land Surveying',
+		featuredSourceId: 'abms',
+		gallerySourceIds: ['abms'],
+	},
+] as const;
+
+const featuredSections = featuredSectionConfig.map((config) => {
+	const featuredSource = gallerySections.find(
+		(gallerySection) => gallerySection.id === config.featuredSourceId,
+	);
+
+	if (!featuredSource) {
+		throw new Error(`Featured gallery section "${config.featuredSourceId}" is missing.`);
+	}
+
+	const sectionGalleries = config.gallerySourceIds.map((id) => {
+		const section = gallerySections.find((gallerySection) => gallerySection.id === id);
+
+		if (!section) {
+			throw new Error(`Gallery section "${id}" is missing.`);
+		}
+
+		return section;
+	});
+
+	return {
+		...config,
+		images: featuredSource.images.slice(0, 3),
+		gallerySections: sectionGalleries,
+		photoCount: sectionGalleries.reduce((count, section) => count + section.images.length, 0),
+	};
+});
+
+const configuredGallerySectionIds = new Set<string>(
+	featuredSectionConfig.flatMap((section) => section.gallerySourceIds),
+);
+
+for (const section of gallerySections) {
+	if (!configuredGallerySectionIds.has(section.id)) {
+		throw new Error(`Gallery section "${section.id}" is not assigned to a featured category.`);
+	}
+}
 ---
 
 <SiteLayout
@@ -12,54 +70,150 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			<p class="eyebrow"><span></span> Project gallery</p>
 			<h1>A closer look at our work.</h1>
 			<p>
-				Explore photographs and design work across our architectural, surveying, and
-				structural projects. Select a thumbnail to view the full-size original.
+				Explore selected architectural, surveying, and structural work. View more photos
+				in any section, then select a thumbnail to open its full-size original.
 			</p>
 		</div>
 	</section>
 
 	<div class="container gallery-content">
-		{gallerySections.map((section) => (
-			<section class="gallery-section" id={section.id}>
-				<div class="gallery-heading">
-					<div>
-						<p class="eyebrow"><span></span> Portfolio</p>
-						<h2>{section.title}</h2>
+		<div class="featured-gallery">
+			{featuredSections.map((section) => (
+				<section class="gallery-section" id={section.id}>
+					<div class="gallery-heading">
+						<div>
+							<p class="eyebrow"><span></span> Featured work</p>
+							<h2>{section.title}</h2>
+						</div>
+						<p>{section.photoCount} photos</p>
 					</div>
-					<p>{section.images.length} images</p>
-				</div>
-				<div class="gallery-grid">
-					{section.images.map((photo) => (
-						<figure class="gallery-item">
-							<a
-								class="gallery-trigger"
-								href={photo.source.src}
-								data-pswp-width={photo.source.width}
-								data-pswp-height={photo.source.height}
-								aria-label={`View full-size original: ${photo.alt}`}
-								aria-haspopup="dialog"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<img
-									src={photo.thumbnail}
-									alt={photo.alt}
-									width="640"
-									loading="lazy"
-									decoding="async"
-								/>
-								<span class="original-label">View full-size <span aria-hidden="true">↗</span></span>
-							</a>
-						</figure>
+					<div class="gallery-grid featured-grid">
+						{section.images.map((photo) => (
+							<figure class="gallery-item">
+								<a
+									class="gallery-trigger"
+									href={photo.source.src}
+									data-pswp-width={photo.source.width}
+									data-pswp-height={photo.source.height}
+									aria-label={`View full-size original: ${photo.alt}`}
+									aria-haspopup="dialog"
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<img
+										src={photo.thumbnail}
+										alt={photo.alt}
+										width="640"
+										loading="lazy"
+										decoding="async"
+									/>
+									<span class="original-label" aria-hidden="true">
+										<svg viewBox="0 0 24 24" fill="none" focusable="false">
+											<path
+												d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"
+												stroke="currentColor"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+									</span>
+								</a>
+							</figure>
+						))}
+					</div>
+						<button
+							class="button button-primary section-more-button"
+							type="button"
+							data-open-gallery-section={section.id}
+							data-section-title={section.title}
+							aria-haspopup="dialog"
+							aria-controls="all-photos-dialog"
+							aria-label={`View more ${section.title} photos`}
+						>
+							View more photos <span aria-hidden="true">→</span>
+						</button>
+				</section>
+			))}
+		</div>
+
+		<dialog class="all-photos-dialog" id="all-photos-dialog" aria-labelledby="all-photos-title">
+			<div class="dialog-shell">
+				<header class="dialog-header">
+					<div>
+							<p class="eyebrow"><span></span> Browse category</p>
+							<h2 id="all-photos-title">More project photos</h2>
+						<p>Select a thumbnail to open the full-size original.</p>
+					</div>
+					<button class="dialog-close" type="button" aria-label="Close all photos" data-close-all-photos>
+						<span aria-hidden="true">×</span>
+					</button>
+				</header>
+				<div class="dialog-gallery-content">
+					{featuredSections.map((featuredSection) => (
+						<div class="dialog-gallery-group" data-dialog-group={featuredSection.id} hidden>
+							{featuredSection.gallerySections.map((section) => (
+								<section class="dialog-gallery-section" aria-labelledby={`dialog-${section.id}-title`}>
+									<div class="gallery-heading">
+										<h3 id={`dialog-${section.id}-title`}>{section.title}</h3>
+										<p>{section.images.length} images</p>
+									</div>
+									<div class="gallery-grid">
+										{section.images.map((photo) => (
+											<figure class="gallery-item">
+												<a
+													class="gallery-trigger"
+													href={photo.source.src}
+													data-pswp-width={photo.source.width}
+													data-pswp-height={photo.source.height}
+													aria-label={`View full-size original: ${photo.alt}`}
+													aria-haspopup="dialog"
+													target="_blank"
+													rel="noopener noreferrer"
+												>
+													<img
+														src={photo.thumbnail}
+														alt={photo.alt}
+														width="640"
+														loading="lazy"
+														decoding="async"
+													/>
+													<span class="original-label" aria-hidden="true">
+														<svg viewBox="0 0 24 24" fill="none" focusable="false">
+															<path
+																d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"
+																stroke="currentColor"
+																stroke-width="2"
+																stroke-linecap="round"
+																stroke-linejoin="round"
+															/>
+														</svg>
+													</span>
+												</a>
+											</figure>
+										))}
+									</div>
+								</section>
+							))}
+						</div>
 					))}
 				</div>
-			</section>
-		))}
+			</div>
+		</dialog>
 
 		<section class="social-updates" id="social-updates">
 			<div class="social-copy">
 				<p class="eyebrow"><span></span> More project updates</p>
-				<h2>Follow our work on Instagram.</h2>
+				<h2>
+					<span class="instagram-mark" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false">
+							<rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.5" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="17.8" cy="6.5" r="1" fill="currentColor" />
+						</svg>
+					</span>
+					<span>Follow our work on Instagram.</span>
+				</h2>
 				<p>
 					We share additional project highlights and updates on our Instagram profiles.
 					Open a profile to see the latest posts.
@@ -71,21 +225,54 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					ABM Land & Engineering Surveyors <span aria-hidden="true">↗</span>
+					<span class="social-profile-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false">
+							<rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.5" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="17.8" cy="6.5" r="1" fill="currentColor" />
+						</svg>
+					</span>
+					<span class="social-profile-copy">
+						<span class="social-profile-name">ABM Land & Engineering Surveyors</span>
+						<span class="social-profile-handle">@abm_surveyors</span>
+					</span>
+					<span class="social-profile-cta">View profile</span>
 				</a>
 				<a
 					href="https://www.instagram.com/abm_architects_and_engineers/"
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					ABM Architects & Engineers <span aria-hidden="true">↗</span>
+					<span class="social-profile-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false">
+							<rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.5" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="17.8" cy="6.5" r="1" fill="currentColor" />
+						</svg>
+					</span>
+					<span class="social-profile-copy">
+						<span class="social-profile-name">ABM Architects & Engineers</span>
+						<span class="social-profile-handle">@abm_architects_and_engineers</span>
+					</span>
+					<span class="social-profile-cta">View profile</span>
 				</a>
 				<a
 					href="https://www.instagram.com/structural_engineering_india/"
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					Structural Engineering India <span aria-hidden="true">↗</span>
+					<span class="social-profile-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false">
+							<rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.5" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+							<circle cx="17.8" cy="6.5" r="1" fill="currentColor" />
+						</svg>
+					</span>
+					<span class="social-profile-copy">
+						<span class="social-profile-name">Structural Engineering India</span>
+						<span class="social-profile-handle">@structural_engineering_india</span>
+					</span>
+					<span class="social-profile-cta">View profile</span>
 				</a>
 			</div>
 		</section>
@@ -95,10 +282,88 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		import PhotoSwipeLightbox from 'photoswipe/lightbox';
 		import 'photoswipe/style.css';
 
+		const dialog = document.querySelector<HTMLDialogElement>('.all-photos-dialog');
+		const openGalleryButtons = [
+			...document.querySelectorAll<HTMLButtonElement>('[data-open-gallery-section]'),
+		];
+		const closeAllPhotosButton = dialog?.querySelector<HTMLButtonElement>('[data-close-all-photos]');
+		const dialogTitle = dialog?.querySelector<HTMLHeadingElement>('#all-photos-title');
+		const dialogGroups = dialog
+			? [...dialog.querySelectorAll<HTMLElement>('.dialog-gallery-group')]
+			: [];
+
+		if (!dialog || !openGalleryButtons.length || !closeAllPhotosButton || !dialogTitle) {
+			throw new Error('The all-photos dialog controls are missing.');
+		}
+
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const animationDuration = reduceMotion ? 0 : 360;
-		const lightbox = new PhotoSwipeLightbox({
-			gallery: '.gallery-content',
+		const lightboxes = new Map<string, PhotoSwipeLightbox>();
+		let lastDialogOpener: HTMLButtonElement | null = null;
+
+		for (const group of dialogGroups) {
+			const groupId = group.dataset.dialogGroup;
+
+			if (!groupId) {
+				throw new Error('A gallery dialog group is missing its identifier.');
+			}
+
+			lightboxes.set(
+				groupId,
+				new PhotoSwipeLightbox({
+					gallery: group,
+					children: '.gallery-trigger',
+					pswpModule: () => import('photoswipe'),
+					bgOpacity: 0.92,
+					showHideAnimationType: 'zoom',
+					showAnimationDuration: animationDuration,
+					hideAnimationDuration: animationDuration,
+					zoomAnimationDuration: animationDuration,
+					preload: [0, 0],
+					wheelToZoom: true,
+				}),
+			);
+		}
+
+		openGalleryButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const groupId = button.dataset.openGallerySection;
+				const sectionTitle = button.dataset.sectionTitle;
+				const group = dialogGroups.find((candidate) => candidate.dataset.dialogGroup === groupId);
+
+				if (!groupId || !sectionTitle || !group || !lightboxes.has(groupId)) {
+					throw new Error('The selected gallery section is missing its dialog content.');
+				}
+
+				dialogGroups.forEach((candidate) => {
+					candidate.hidden = candidate !== group;
+				});
+				dialogTitle.textContent = `More ${sectionTitle} photos`;
+				lastDialogOpener = button;
+				dialog.showModal();
+			});
+		});
+
+		closeAllPhotosButton.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('close', () => lastDialogOpener?.focus());
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) {
+				dialog.close();
+			}
+		});
+		dialog.addEventListener('cancel', (event) => {
+			event.preventDefault();
+			dialog.close();
+		});
+		dialog.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape') {
+				event.preventDefault();
+				dialog.close();
+			}
+		});
+
+		const featuredLightbox = new PhotoSwipeLightbox({
+			gallery: '.featured-gallery',
 			children: '.gallery-trigger',
 			pswpModule: () => import('photoswipe'),
 			bgOpacity: 0.92,
@@ -106,26 +371,86 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			showAnimationDuration: animationDuration,
 			hideAnimationDuration: animationDuration,
 			zoomAnimationDuration: animationDuration,
+			preload: [0, 0],
 			wheelToZoom: true,
 		});
 
-		lightbox.on('uiRegister', () => {
-			const ui = lightbox.pswp?.ui;
+		let selectedDialogPhoto: HTMLAnchorElement | null = null;
 
-			if (!ui) {
-				throw new Error('PhotoSwipe UI was not initialized.');
-			}
+		for (const lightbox of lightboxes.values()) {
+			lightbox.on('destroy', () => {
+				const trigger = selectedDialogPhoto;
 
-			ui.registerElement({
-				name: 'swipe-hint',
-				order: 9,
-				isButton: false,
-				appendTo: 'root',
-				html: '<span aria-hidden="true">&larr;</span> Swipe left or right <span aria-hidden="true">&rarr;</span>',
+				if (!trigger) {
+					return;
+				}
+
+				requestAnimationFrame(() => {
+					dialog.showModal();
+					trigger.focus();
+				});
 			});
-		});
+		}
 
-		lightbox.init();
+		dialog.addEventListener(
+			'click',
+			(event) => {
+				if (!(event.target instanceof Element)) {
+					return;
+				}
+
+				const trigger = event.target.closest<HTMLAnchorElement>('.gallery-trigger');
+
+				if (!trigger || !dialog.contains(trigger)) {
+					return;
+				}
+
+				event.preventDefault();
+				const group = trigger.closest<HTMLElement>('.dialog-gallery-group');
+
+				if (!group?.dataset.dialogGroup) {
+					throw new Error('The selected photo is not part of a gallery section.');
+				}
+
+				const lightbox = lightboxes.get(group.dataset.dialogGroup);
+				const triggers = [...group.querySelectorAll<HTMLAnchorElement>('.gallery-trigger')];
+				const index = triggers.indexOf(trigger);
+
+				if (!lightbox || index < 0) {
+					throw new Error('The selected photo is not part of the full gallery.');
+				}
+
+				selectedDialogPhoto = trigger;
+				dialog.close();
+				requestAnimationFrame(() => {
+					if (!lightbox.loadAndOpen(index)) {
+						dialog.showModal();
+						trigger.focus();
+					}
+				});
+			},
+			{ capture: true },
+		);
+
+		for (const lightbox of [featuredLightbox, ...lightboxes.values()]) {
+			lightbox.on('uiRegister', () => {
+				const ui = lightbox.pswp?.ui;
+
+				if (!ui) {
+					throw new Error('PhotoSwipe UI was not initialized.');
+				}
+
+				ui.registerElement({
+					name: 'swipe-hint',
+					order: 9,
+					isButton: false,
+					appendTo: 'root',
+					html: '<span aria-hidden="true">&larr;</span> Swipe left or right <span aria-hidden="true">&rarr;</span>',
+				});
+			});
+
+			lightbox.init();
+		}
 	</script>
 </SiteLayout>
 
@@ -163,6 +488,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		scroll-margin-top: 6rem;
 	}
 
+	.featured-gallery > .gallery-section:first-child {
+		padding-top: 0;
+	}
+
 	.gallery-heading {
 		display: flex;
 		align-items: end;
@@ -196,6 +525,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		gap: 0.8rem;
 	}
 
+	.featured-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		max-width: 54rem;
+	}
+
 	.gallery-item {
 		position: relative;
 		overflow: hidden;
@@ -219,6 +553,126 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		text-decoration: none;
 	}
 
+	.section-more-button {
+		margin-top: 0.85rem;
+	}
+
+	.button {
+		display: inline-flex;
+		min-height: 3rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.65rem;
+		padding: 0.8rem 1.15rem;
+		border: 1px solid transparent;
+		border-radius: 0.38rem;
+		background: var(--color-blue-dark);
+		color: #fff;
+		font-size: 0.9rem;
+		font-weight: 750;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.button:hover {
+		background: var(--color-blue);
+	}
+
+	.all-photos-dialog {
+		width: min(78rem, calc(100% - 2rem));
+		max-width: none;
+		height: min(90dvh, 60rem);
+		max-height: 90dvh;
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+		background: #fff;
+		color: var(--color-ink);
+		box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 28%);
+	}
+
+	.all-photos-dialog::backdrop {
+		background: rgb(8 19 38 / 74%);
+		backdrop-filter: blur(3px);
+	}
+
+	.dialog-shell {
+		display: flex;
+		height: 100%;
+		flex-direction: column;
+	}
+
+	.dialog-header {
+		display: flex;
+		flex: 0 0 auto;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: clamp(1.25rem, 3vw, 2rem);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.dialog-header .eyebrow {
+		margin-bottom: 0.5rem;
+	}
+
+	.dialog-header h2 {
+		margin-bottom: 0.4rem;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.4rem, 3vw, 2rem);
+	}
+
+	.dialog-header > div > p:last-child {
+		margin-bottom: 0;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	.dialog-close {
+		display: grid;
+		width: 2.75rem;
+		height: 2.75rem;
+		flex: 0 0 auto;
+		place-items: center;
+		border: 1px solid var(--color-border);
+		border-radius: 50%;
+		background: #fff;
+		color: var(--color-blue-dark);
+		font-size: 1.7rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.dialog-close:hover {
+		background: #f3f7fc;
+	}
+
+	.dialog-gallery-content {
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 0 clamp(1rem, 3vw, 2rem) 2rem;
+	}
+
+	.dialog-gallery-section {
+		padding-top: 1.75rem;
+	}
+
+	.dialog-gallery-section .gallery-heading {
+		align-items: center;
+		margin-bottom: 0.75rem;
+	}
+
+	.dialog-gallery-section h3 {
+		margin: 0;
+		color: var(--color-blue-dark);
+		font-size: 1.1rem;
+	}
+
+	.dialog-gallery-section .gallery-heading > p {
+		margin: 0;
+	}
+
 	.gallery-trigger img {
 		display: block;
 		width: 100%;
@@ -238,14 +692,18 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		bottom: 0.55rem;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.35rem;
-		padding: 0.38rem 0.55rem;
+		justify-content: center;
+		padding: 0.45rem;
 		border-radius: 0.25rem;
 		background: rgb(20 38 74 / 82%);
-		font-size: 0.7rem;
-		font-weight: 700;
 		opacity: 0;
 		transition: opacity 160ms ease;
+	}
+
+	.original-label svg {
+		display: block;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.gallery-trigger:hover .original-label,
@@ -254,15 +712,26 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	}
 
 	.social-updates {
+		position: relative;
+		overflow: hidden;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.8fr);
 		gap: 2rem;
 		margin-top: clamp(3rem, 6vw, 5rem);
 		padding: clamp(1.5rem, 4vw, 2.75rem);
-		border: 1px solid var(--color-border);
-		border-radius: 0.7rem;
-		background: #f3f7fc;
+		border: 1px solid #e3ddeb;
+		border-radius: 0.85rem;
+		background:
+			radial-gradient(ellipse at 92% 6%, rgb(214 41 118 / 10%), transparent 22rem),
+			linear-gradient(125deg, #fff 0%, #f6f7fc 100%);
+		box-shadow: 0 1.25rem 3.5rem rgb(20 38 74 / 7%);
 		scroll-margin-top: 6rem;
+	}
+
+	.social-copy,
+	.social-links {
+		position: relative;
+		z-index: 1;
 	}
 
 	.social-copy .eyebrow {
@@ -270,10 +739,35 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	}
 
 	.social-copy h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
 		margin-bottom: 0.75rem;
 		color: var(--color-blue-dark);
 		font-size: clamp(1.65rem, 3vw, 2.25rem);
 		letter-spacing: -0.05em;
+	}
+
+	.instagram-mark,
+	.social-profile-icon {
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 82%, #4f5bd5 100%);
+		color: #fff;
+	}
+
+	.instagram-mark {
+		width: 2.6rem;
+		height: 2.6rem;
+		border-radius: 0.75rem;
+		box-shadow: 0 0.5rem 1.2rem rgb(214 41 118 / 22%);
+	}
+
+	.instagram-mark svg {
+		width: 1.5rem;
+		height: 1.5rem;
 	}
 
 	.social-copy > p:last-child {
@@ -287,26 +781,84 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	.social-links {
 		display: grid;
 		align-content: center;
-		gap: 0.65rem;
+		gap: 0.7rem;
 	}
 
 	.social-links a {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.85rem 1rem;
-		border: 1px solid #d5e0ec;
-		border-radius: 0.4rem;
-		background: #fff;
+		display: grid;
+		grid-template-columns: 2.7rem minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 0.8rem;
+		border: 1px solid #e1e5ef;
+		border-radius: 0.6rem;
+		background: rgb(255 255 255 / 90%);
 		color: var(--color-blue-dark);
-		font-size: 0.84rem;
-		font-weight: 700;
 		text-decoration: none;
+		box-shadow: 0 0.25rem 0.8rem rgb(20 38 74 / 4%);
+		transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 	}
 
-	.social-links a:hover {
-		border-color: #9ab6d3;
-		color: var(--color-blue);
+	.social-profile-icon {
+		width: 2.7rem;
+		height: 2.7rem;
+		border-radius: 0.65rem;
+		box-shadow: 0 0.35rem 0.8rem rgb(214 41 118 / 18%);
+	}
+
+	.social-profile-icon svg {
+		width: 1.55rem;
+		height: 1.55rem;
+	}
+
+	.social-profile-copy {
+		display: grid;
+		gap: 0.2rem;
+		min-width: 0;
+	}
+
+	.social-profile-name {
+		font-size: 0.84rem;
+		font-weight: 750;
+		line-height: 1.35;
+	}
+
+	.social-profile-handle {
+		overflow-wrap: anywhere;
+		color: var(--color-muted);
+		font-size: 0.72rem;
+		font-weight: 500;
+		line-height: 1.35;
+	}
+
+	.social-profile-cta {
+		padding: 0.4rem 0.55rem;
+		border-radius: 999px;
+		background: #f1f3f8;
+		color: var(--color-blue-dark);
+		font-size: 0.68rem;
+		font-weight: 750;
+		white-space: nowrap;
+		transition: color 160ms ease, background-color 160ms ease;
+	}
+
+	.social-links a:hover,
+	.social-links a:focus-visible {
+		transform: translateY(-2px);
+		border-color: #d3b6d1;
+		background: #fff;
+		box-shadow: 0 0.75rem 1.5rem rgb(20 38 74 / 12%);
+	}
+
+	.social-links a:focus-visible {
+		outline: 3px solid rgb(214 41 118 / 38%);
+		outline-offset: 3px;
+	}
+
+	.social-links a:hover .social-profile-cta,
+	.social-links a:focus-visible .social-profile-cta {
+		background: var(--color-blue-dark);
+		color: #fff;
 	}
 
 	:global(.pswp__swipe-hint) {
@@ -351,8 +903,28 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			align-items: start;
 		}
 
+		.all-photos-dialog {
+			width: calc(100% - 1rem);
+			height: 92dvh;
+			max-height: 92dvh;
+			border-radius: 0.55rem;
+		}
+
+		.dialog-header {
+			gap: 0.75rem;
+			padding: 1rem;
+		}
+
+		.dialog-gallery-content {
+			padding-inline: 0.75rem;
+		}
+
 		.social-updates {
 			grid-template-columns: 1fr;
+		}
+
+		.social-copy h2 {
+			align-items: flex-start;
 		}
 
 		.original-label {
@@ -362,8 +934,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 	@media (prefers-reduced-motion: reduce) {
 		.gallery-trigger img,
-		.original-label {
+		.original-label,
+		.social-links a,
+		.social-profile-cta {
 			transition: none;
+		}
+
+		.social-links a:hover,
+		.social-links a:focus-visible {
+			transform: none;
 		}
 	}
 </style>
