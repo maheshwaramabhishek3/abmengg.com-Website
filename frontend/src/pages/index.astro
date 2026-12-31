@@ -1,10 +1,22 @@
 ---
 import { Image } from 'astro:assets';
+import surveyingServiceImage from '../assets/gallery/abms-01.jpg';
+import elevationServiceImage from '../assets/gallery/elevation-02.jpg';
+import structuralServiceImage from '../assets/gallery/structural-02.jpg';
 import surveyingSite from '../assets/surveying-site.jpg';
+import { gallerySections } from '../data/gallery';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const description =
-	'We deliver exceptional construction, architectural, and surveying solutions with a focus on quality, innovation, and client satisfaction.';
+	'Vishwakarma ABM Engineering Group provides architectural design, structural engineering, and land surveying for residential and commercial projects in Hyderabad, Telangana.';
+const gallerySlides = gallerySections.flatMap((section) =>
+	section.images.map(({ thumbnail, alt }) => ({ src: thumbnail, alt })),
+);
+const firstGallerySlide = gallerySlides[0];
+
+if (!firstGallerySlide) {
+	throw new Error('The home-page gallery slideshow needs at least one image.');
+}
 
 const services = [
 	{
@@ -12,17 +24,23 @@ const services = [
 		title: 'Architectural plans',
 		description:
 			'2D and 3D residential and commercial building plans, interior design, and 3D elevation designs.',
+		image: elevationServiceImage,
+		imageAlt: 'Modern residential building 3D elevation design',
 	},
 	{
 		number: '02',
 		title: 'Structural design',
 		description: 'Residential and commercial structural design.',
+		image: structuralServiceImage,
+		imageAlt: 'Structural engineering model of a multi-storey building',
 	},
 	{
 		number: '03',
 		title: 'Surveying works',
 		description:
 			'Boundary, contour, road and surface area surveying, structural marking, deflection observation, and land demarcation.',
+		image: surveyingServiceImage,
+		imageAlt: 'Surveying total station at a construction site',
 	},
 ];
 ---
@@ -34,14 +52,15 @@ const services = [
 	<section class="hero">
 		<div class="container hero-grid">
 			<div class="hero-copy">
-				<p class="eyebrow"><span></span> Vishwakarma ABM Engineering Group</p>
-				<h1>Building dreams.<br /><span>Engineering excellence.</span></h1>
+				<p class="eyebrow"><span></span> Engineering & design services in Hyderabad</p>
+				<h1>Vishwakarma ABM<br /><span>Engineering Group</span></h1>
+				<p class="hero-tagline">Building dreams. Engineering excellence.</p>
 				<p class="hero-description">{description}</p>
 				<div class="hero-actions">
 					<a class="button button-primary" href="#services">
 						Explore our services <span aria-hidden="true">→</span>
 					</a>
-					<a class="button button-secondary" href="mailto:vishwakarmaabmgroups@gmail.com">
+					<a class="button button-secondary" href="/contact/">
 						Talk to our team
 					</a>
 				</div>
@@ -78,12 +97,25 @@ const services = [
 			<div class="service-grid">
 				{services.map((service) => (
 					<article class="service-card">
-						<span class="service-number">{service.number}</span>
-						<h3>{service.title}</h3>
-						<p>{service.description}</p>
-						<a href="mailto:vishwakarmaabmgroups@gmail.com">
-							Discuss this service <span aria-hidden="true">↗</span>
-						</a>
+						<div class="service-card-media">
+							<Image
+								class="service-card-image"
+								src={service.image}
+								alt={service.imageAlt}
+								width={720}
+								format="webp"
+								quality={82}
+								loading="lazy"
+							/>
+						</div>
+						<div class="service-card-content">
+							<span class="service-number">{service.number}</span>
+							<h3>{service.title}</h3>
+							<p>{service.description}</p>
+							<a href="/contact/">
+								Discuss this service <span aria-hidden="true">↗</span>
+							</a>
+						</div>
 					</article>
 				))}
 			</div>
@@ -103,6 +135,79 @@ const services = [
 		</div>
 	</section>
 
+	<section class="gallery-preview section-space" aria-labelledby="gallery-preview-title">
+		<div class="container">
+			<div
+				class="gallery-preview-card"
+				data-home-slideshow
+				data-slides={JSON.stringify(gallerySlides)}
+				role="region"
+				aria-roledescription="carousel"
+				aria-label="Featured project images"
+			>
+				<div class="gallery-preview-copy">
+					<p class="eyebrow"><span></span> Explore our projects</p>
+					<h2 id="gallery-preview-title">A closer look at our work.</h2>
+					<p>
+						Discover a selection of architectural, surveying, and structural projects
+						from our gallery.
+					</p>
+					<a class="button button-primary" href="/gallery/">
+						View the full gallery <span aria-hidden="true">→</span>
+					</a>
+				</div>
+
+				<div class="gallery-preview-media">
+					<a class="gallery-preview-link" href="/gallery/" aria-label="Open the project gallery">
+						<img
+							class="is-visible"
+							data-slideshow-image
+							src={firstGallerySlide.src}
+							alt={firstGallerySlide.alt}
+							width="640"
+							height="480"
+							loading="lazy"
+							decoding="async"
+						/>
+						<img
+							data-slideshow-next-image
+							alt=""
+							aria-hidden="true"
+							width="640"
+							height="480"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span class="gallery-preview-badge">
+							View gallery <span aria-hidden="true">↗</span>
+						</span>
+					</a>
+					<div class="gallery-preview-controls">
+						<span class="gallery-preview-count" data-slideshow-count aria-hidden="true">
+							1 / {gallerySlides.length}
+						</span>
+						<div class="gallery-preview-actions">
+							<button type="button" data-slideshow-previous aria-label="Previous image">
+								<span aria-hidden="true">←</span>
+							</button>
+							<button
+								type="button"
+								data-slideshow-toggle
+								aria-label="Pause slideshow"
+								aria-pressed="false"
+							>
+								Pause
+							</button>
+							<button type="button" data-slideshow-next aria-label="Next image">
+								<span aria-hidden="true">→</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<section class="contact-section section-space" id="contact">
 		<div class="container contact-panel">
 			<div>
@@ -110,12 +215,217 @@ const services = [
 				<h2>Have a project in mind?</h2>
 				<p>Reach out to discuss architectural, structural, or surveying work.</p>
 			</div>
-			<a class="button button-primary" href="mailto:vishwakarmaabmgroups@gmail.com">
-				Email our team <span aria-hidden="true">↗</span>
+			<a class="button button-primary" href="/contact/">
+				Contact us <span aria-hidden="true">↗</span>
 			</a>
 		</div>
 	</section>
 </SiteLayout>
+
+<script>
+	interface GallerySlide {
+		src: string;
+		alt: string;
+	}
+
+	type SlideDirection = 'next' | 'previous';
+
+	const isGallerySlide = (value: unknown): value is GallerySlide =>
+		typeof value === 'object' &&
+		value !== null &&
+		'src' in value &&
+		typeof value.src === 'string' &&
+		'alt' in value &&
+		typeof value.alt === 'string';
+
+	const slideshow = document.querySelector<HTMLElement>('[data-home-slideshow]');
+
+	if (!slideshow) {
+		throw new Error('The home-page gallery slideshow is missing.');
+	}
+
+	const image = slideshow.querySelector<HTMLImageElement>('[data-slideshow-image]');
+	const nextImage = slideshow.querySelector<HTMLImageElement>('[data-slideshow-next-image]');
+	const count = slideshow.querySelector<HTMLElement>('[data-slideshow-count]');
+	const previousButton =
+		slideshow.querySelector<HTMLButtonElement>('[data-slideshow-previous]');
+	const toggleButton = slideshow.querySelector<HTMLButtonElement>('[data-slideshow-toggle]');
+	const nextButton = slideshow.querySelector<HTMLButtonElement>('[data-slideshow-next]');
+	const serializedSlides = slideshow.dataset.slides;
+
+	if (
+		!image ||
+		!nextImage ||
+		!count ||
+		!previousButton ||
+		!toggleButton ||
+		!nextButton ||
+		!serializedSlides
+	) {
+		throw new Error('The home-page gallery slideshow controls are incomplete.');
+	}
+
+	const parsedSlides: unknown = JSON.parse(serializedSlides);
+
+	if (
+		!Array.isArray(parsedSlides) ||
+		!parsedSlides.every(isGallerySlide) ||
+		parsedSlides.length === 0
+	) {
+		throw new Error('The home-page gallery slideshow data is invalid.');
+	}
+
+	const slides: GallerySlide[] = parsedSlides;
+	let currentIndex = Math.floor(Math.random() * slides.length);
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const transitionDuration = reduceMotion ? 0 : 360;
+	let manuallyPaused = reduceMotion;
+	let pointerInside = false;
+	let focusInside = false;
+	let transitionInProgress = false;
+	let queuedSlide: { index: number; direction: SlideDirection } | undefined;
+	let requestVersion = 0;
+	let activeImage = image;
+	let inactiveImage = nextImage;
+	let timer: number | undefined;
+
+	const showSlide = (index: number, direction: SlideDirection = 'next') => {
+		currentIndex = (index + slides.length) % slides.length;
+		const slide = slides[currentIndex];
+
+		if (!slide) {
+			throw new Error(`Home-page gallery image ${currentIndex + 1} is missing.`);
+		}
+
+		if (transitionInProgress) {
+			queuedSlide = { index: currentIndex, direction };
+			return;
+		}
+
+		const version = ++requestVersion;
+		inactiveImage.src = slide.src;
+
+		void inactiveImage
+			.decode()
+			.then(() => {
+				if (version !== requestVersion) {
+					return;
+				}
+
+				const outgoingImage = activeImage;
+				const incomingImage = inactiveImage;
+				const enterClass =
+					direction === 'next' ? 'slide-from-bottom' : 'slide-from-top';
+				const exitClass = direction === 'next' ? 'slide-out-up' : 'slide-out-down';
+				incomingImage.classList.remove(
+					'is-visible',
+					'slide-from-top',
+					'slide-from-bottom',
+					'slide-out-up',
+					'slide-out-down',
+				);
+				incomingImage.classList.add(enterClass);
+				incomingImage.alt = slide.alt;
+				incomingImage.removeAttribute('aria-hidden');
+				outgoingImage.alt = '';
+				outgoingImage.setAttribute('aria-hidden', 'true');
+				outgoingImage.classList.remove(
+					'slide-from-top',
+					'slide-from-bottom',
+					'slide-out-up',
+					'slide-out-down',
+				);
+				void incomingImage.offsetWidth;
+				incomingImage.classList.remove(enterClass);
+				incomingImage.classList.add('is-visible');
+				outgoingImage.classList.remove('is-visible');
+				outgoingImage.classList.add(exitClass);
+				count.textContent = `${currentIndex + 1} / ${slides.length}`;
+				transitionInProgress = true;
+
+				window.setTimeout(() => {
+					activeImage = incomingImage;
+					inactiveImage = outgoingImage;
+					outgoingImage.classList.remove(exitClass);
+					transitionInProgress = false;
+
+					const nextSlide = queuedSlide;
+					queuedSlide = undefined;
+
+					if (nextSlide) {
+						showSlide(nextSlide.index, nextSlide.direction);
+					}
+				}, transitionDuration);
+			})
+			.catch((error: unknown) => {
+				if (version === requestVersion) {
+					console.error(`Unable to load home gallery image ${currentIndex + 1}.`, error);
+				}
+			});
+	};
+
+	const updatePlayback = () => {
+		if (timer !== undefined) {
+			window.clearInterval(timer);
+			timer = undefined;
+		}
+
+		if (
+			!manuallyPaused &&
+			!pointerInside &&
+			!focusInside &&
+			document.visibilityState === 'visible'
+		) {
+			timer = window.setInterval(() => showSlide(currentIndex + 1), 5000);
+		}
+
+		toggleButton.textContent = manuallyPaused ? 'Play' : 'Pause';
+		toggleButton.setAttribute('aria-label', manuallyPaused ? 'Resume slideshow' : 'Pause slideshow');
+		toggleButton.setAttribute('aria-pressed', String(manuallyPaused));
+	};
+
+	showSlide(currentIndex);
+	slideshow.dataset.ready = 'true';
+
+	nextButton.addEventListener('click', () => {
+		showSlide(currentIndex + 1, 'next');
+		updatePlayback();
+	});
+	previousButton.addEventListener('click', () => {
+		showSlide(currentIndex - 1, 'previous');
+		updatePlayback();
+	});
+	toggleButton.addEventListener('click', () => {
+		manuallyPaused = !manuallyPaused;
+		updatePlayback();
+	});
+
+	slideshow.addEventListener('pointerenter', () => {
+		pointerInside = true;
+		updatePlayback();
+	});
+	slideshow.addEventListener('pointerleave', () => {
+		pointerInside = false;
+		updatePlayback();
+	});
+	slideshow.addEventListener('focusin', () => {
+		focusInside = true;
+		updatePlayback();
+	});
+	slideshow.addEventListener('focusout', (event) => {
+		const nextFocusedElement = event.relatedTarget;
+
+		if (nextFocusedElement instanceof Node && slideshow.contains(nextFocusedElement)) {
+			return;
+		}
+
+		focusInside = false;
+		updatePlayback();
+	});
+	document.addEventListener('visibilitychange', updatePlayback);
+
+	updatePlayback();
+</script>
 
 <style>
 	.hero {
@@ -182,10 +492,10 @@ const services = [
 	}
 
 	h1 {
-		max-width: 13ch;
-		margin-bottom: 1.5rem;
+		max-width: 16ch;
+		margin-bottom: 0.8rem;
 		color: var(--color-blue-dark);
-		font-size: clamp(3rem, 6.1vw, 5.7rem);
+		font-size: clamp(3rem, 5.8vw, 5.25rem);
 		font-weight: 760;
 		letter-spacing: -0.067em;
 		line-height: 0.98;
@@ -193,6 +503,14 @@ const services = [
 
 	h1 span {
 		color: var(--color-blue);
+	}
+
+	.hero-tagline {
+		margin-bottom: 1rem;
+		color: var(--color-blue);
+		font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+		font-weight: 700;
+		letter-spacing: -0.025em;
 	}
 
 	.hero-description {
@@ -331,14 +649,33 @@ const services = [
 
 	.service-card {
 		display: flex;
-		min-height: 17rem;
 		flex-direction: column;
-		align-items: flex-start;
-		padding: clamp(1.35rem, 2.8vw, 2rem);
+		overflow: hidden;
 		border: 1px solid var(--color-border);
 		border-radius: 0.6rem;
 		background: #fff;
 		box-shadow: 0 0.75rem 2rem rgb(20 38 74 / 4%);
+	}
+
+	.service-card-media {
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: #e7edf5;
+	}
+
+	.service-card-image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.service-card-content {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: clamp(1.35rem, 2.8vw, 2rem);
 	}
 
 	.service-number {
@@ -346,7 +683,7 @@ const services = [
 		width: 2.55rem;
 		aspect-ratio: 1;
 		place-items: center;
-		margin-bottom: 2rem;
+		margin-bottom: 1.25rem;
 		border-radius: 50%;
 		background: #edf4fc;
 		color: var(--color-blue);
@@ -436,6 +773,163 @@ const services = [
 		font-weight: 650;
 	}
 
+	.gallery-preview-card {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		align-items: center;
+		gap: clamp(2rem, 6vw, 5rem);
+		padding: clamp(1.5rem, 4vw, 3.5rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.8rem;
+		background:
+			radial-gradient(ellipse at 92% 10%, rgb(91 143 205 / 11%), transparent 26rem),
+			#f3f7fc;
+	}
+
+	.gallery-preview-copy {
+		max-width: 32rem;
+	}
+
+	.gallery-preview-copy .eyebrow {
+		margin-bottom: 1rem;
+	}
+
+	.gallery-preview-copy h2 {
+		margin-bottom: 0.85rem;
+		color: var(--color-blue-dark);
+		font-size: clamp(2rem, 4vw, 3.1rem);
+		font-weight: 730;
+		letter-spacing: -0.055em;
+		line-height: 1.08;
+	}
+
+	.gallery-preview-copy > p:not(.eyebrow) {
+		margin-bottom: 1.5rem;
+		color: var(--color-muted);
+		font-size: 0.98rem;
+		line-height: 1.75;
+	}
+
+	.gallery-preview-media {
+		min-width: 0;
+	}
+
+	.gallery-preview-link {
+		position: relative;
+		display: block;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border: 1px solid rgb(255 255 255 / 90%);
+		border-radius: 0.6rem;
+		background: #dce8f5;
+		box-shadow: 0 1.25rem 3rem rgb(20 38 74 / 12%);
+	}
+
+	.gallery-preview-link img {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		transform: translateY(100%);
+		object-fit: cover;
+		transition:
+			opacity 360ms ease,
+			transform 360ms cubic-bezier(0.22, 0.68, 0, 1.05);
+	}
+
+	.gallery-preview-link img.is-visible {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.gallery-preview-link img.slide-from-bottom {
+		transform: translateY(100%);
+	}
+
+	.gallery-preview-link img.slide-from-top {
+		transform: translateY(-100%);
+	}
+
+	.gallery-preview-link img.slide-out-up {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+
+	.gallery-preview-link img.slide-out-down {
+		opacity: 0;
+		transform: translateY(100%);
+	}
+
+	.gallery-preview-link:hover img.is-visible,
+	.gallery-preview-link:focus-visible img.is-visible {
+		transform: translateY(0) scale(1.035);
+	}
+
+	.gallery-preview-badge {
+		position: absolute;
+		right: 0.8rem;
+		bottom: 0.8rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.6rem 0.8rem;
+		border: 1px solid rgb(255 255 255 / 24%);
+		border-radius: 0.35rem;
+		background: rgb(20 38 74 / 88%);
+		color: #fff;
+		font-size: 0.78rem;
+		font-weight: 750;
+	}
+
+	.gallery-preview-controls {
+		display: none;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 0.85rem;
+	}
+
+	[data-home-slideshow][data-ready='true'] .gallery-preview-controls {
+		display: flex;
+	}
+
+	.gallery-preview-count {
+		color: var(--color-muted);
+		font-size: 0.8rem;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+	}
+
+	.gallery-preview-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.gallery-preview-actions button {
+		display: inline-flex;
+		min-width: 2.65rem;
+		min-height: 2.65rem;
+		align-items: center;
+		justify-content: center;
+		padding: 0.5rem 0.7rem;
+		border: 1px solid #c8d6e5;
+		border-radius: 0.35rem;
+		background: #fff;
+		color: var(--color-blue-dark);
+		cursor: pointer;
+		font: inherit;
+		font-size: 0.82rem;
+		font-weight: 700;
+	}
+
+	.gallery-preview-actions button:hover {
+		border-color: var(--color-blue);
+		background: #edf4fc;
+	}
+
 	.contact-panel {
 		display: flex;
 		align-items: center;
@@ -471,8 +965,13 @@ const services = [
 			min-height: auto;
 		}
 
-		.service-number {
-			margin-bottom: 1.25rem;
+		.gallery-preview-card {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
+		}
+
+		.gallery-preview-copy {
+			max-width: 38rem;
 		}
 	}
 
@@ -484,12 +983,17 @@ const services = [
 		}
 
 		h1 {
-			font-size: clamp(2.85rem, 13vw, 4.2rem);
+			font-size: clamp(2.35rem, 10vw, 3.2rem);
 		}
 
 		.hero-visual {
 			width: min(100%, 21rem);
 			justify-self: center;
+		}
+
+		.gallery-preview-card {
+			gap: 1.5rem;
+			padding: 1.25rem;
 		}
 
 		.track-record-inner,
@@ -509,7 +1013,8 @@ const services = [
 
 	@media (prefers-reduced-motion: reduce) {
 		.button,
-		.service-card a {
+		.service-card a,
+		.gallery-preview-link img {
 			transition: none;
 		}
 	}
