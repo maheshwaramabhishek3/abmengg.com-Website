@@ -25,48 +25,60 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 				<p class="eyebrow"><span></span> Get in touch</p>
 				<h2 id="contact-details-title">Vishwakarma ABM Engineering Group</h2>
 				<div class="contact-methods">
-					<div>
-						<h3>Phone</h3>
-						<a class="button button-phone" href="tel:+918074395383">
-							<ContactIcon kind="phone" />
-							<span>+91 80743 95383</span>
-						</a>
-						<a class="button button-phone" href="tel:+918121333023">
-							<ContactIcon kind="phone" />
-							<span>+91 81213 33023</span>
-						</a>
-					</div>
-					<div>
-						<h3>WhatsApp</h3>
-						<a
-							class="button button-whatsapp"
-							href="https://wa.me/c/918074395383"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<ContactIcon kind="whatsapp" />
-							View catalogue on WhatsApp
-						</a>
-					</div>
-					<div>
-						<h3>Email</h3>
-						<a class="button button-email" href="mailto:vishwakarmaabmgroups@gmail.com">
-							<ContactIcon kind="email" />
-							<span>vishwakarmaabmgroups@gmail.com</span>
-						</a>
-					</div>
-					<div>
-						<h3>LinkedIn</h3>
-						<a
-							class="button button-linkedin"
-							href="https://in.linkedin.com/in/abhishek-maheshwaram-1b8a31121"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<LinkedInIcon />
-							Connect on LinkedIn
-						</a>
-					</div>
+					<section class="contact-method-row" aria-labelledby="direct-contact-title">
+						<h3 id="direct-contact-title">Phone &amp; email</h3>
+						<div class="contact-actions contact-actions-direct">
+							<a class="button button-phone" href="tel:+918074395383">
+								<ContactIcon kind="phone" />
+								<span>+91 80743 95383</span>
+							</a>
+							<a class="button button-phone" href="tel:+918121333023">
+								<ContactIcon kind="phone" />
+								<span>+91 81213 33023</span>
+							</a>
+							<a class="button button-email" href="mailto:vishwakarmaabmgroups@gmail.com">
+								<ContactIcon kind="email" />
+								<span>vishwakarmaabmgroups@gmail.com</span>
+							</a>
+						</div>
+					</section>
+					<section class="contact-method-row" aria-labelledby="other-contact-title">
+						<h3 id="other-contact-title">WhatsApp &amp; social</h3>
+						<div class="contact-actions contact-actions-other">
+							<a
+								class="button button-whatsapp"
+								href="https://wa.me/c/918074395383"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<ContactIcon kind="whatsapp" />
+								View catalogue on WhatsApp
+							</a>
+							<a class="button button-whatsapp" href="https://wa.me/918074395383">
+								<ContactIcon kind="whatsapp" />
+								Chat with us
+							</a>
+							<a
+								class="button button-linkedin"
+								href="https://in.linkedin.com/in/abhishek-maheshwaram-1b8a31121"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<LinkedInIcon />
+								Connect on LinkedIn
+							</a>
+							<a
+								class="button button-facebook"
+								href="https://www.facebook.com/vishwakarmaabmgroups/"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="Follow Vishwakarma ABM on Facebook (opens in a new tab)"
+							>
+								<ContactIcon kind="facebook" />
+								Follow us on Facebook
+							</a>
+						</div>
+					</section>
 				</div>
 			</article>
 
@@ -152,52 +164,59 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 	.contact-methods {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.25rem 1.5rem;
+		gap: 1.25rem;
 		margin-top: 1.5rem;
 	}
 
-	.contact-methods h3 {
-		margin-bottom: 0.55rem;
+	.contact-method-row {
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.contact-method-row h3 {
+		margin: 0;
 		color: var(--color-blue-dark);
 		font-size: 0.86rem;
 	}
 
-	.contact-methods > div,
-	.contact-methods a.button span {
-		min-width: 0;
+	.contact-actions {
+		gap: 0.55rem;
 	}
 
-	.contact-methods a.button span {
-		overflow-wrap: anywhere;
-	}
-
-	.contact-methods a:not(.button) {
+	.contact-actions-direct {
 		display: flex;
-		align-items: flex-start;
-		gap: 0.45rem;
-		margin: 0.25rem 0;
-		color: var(--color-blue);
-		font-size: 0.88rem;
-		line-height: 1.5;
-		overflow-wrap: anywhere;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.2em;
+		flex-wrap: wrap;
+		align-items: center;
 	}
 
-	.contact-methods a:not(.button) svg {
-		flex: 0 0 auto;
-		margin-top: 0.1rem;
+	.contact-actions-other {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
 	}
 
-	.contact-methods a.button {
-		width: 100%;
+	.contact-actions a.button {
+		width: fit-content;
+		max-width: 100%;
+		min-height: 2.75rem;
 		justify-content: flex-start;
+		padding: 0.65rem 0.85rem;
+		font-size: 0.82rem;
 		text-align: left;
 	}
 
-	.contact-methods a.button + a.button {
-		margin-top: 0.6rem;
+	.contact-actions-direct a.button {
+		flex: 0 1 auto;
+	}
+
+	.contact-actions a.button span {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.contact-actions-other .button-whatsapp {
+		font-size: 0.78rem;
+		padding-inline: 0.7rem;
 	}
 
 	.contact-location {
@@ -233,7 +252,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	}
 
 	@media (max-width: 760px) {
-		.contact-methods,
 		.contact-location {
 			grid-template-columns: minmax(0, 1fr);
 		}

@@ -409,6 +409,15 @@ summary {
 	background: var(--color-linkedin-hover);
 }
 
+.button-facebook {
+	background: #3b5998;
+	color: #fff;
+}
+
+.button-facebook:hover {
+	background: #2d4373;
+}
+
 .button svg {
 	flex: 0 0 auto;
 }
