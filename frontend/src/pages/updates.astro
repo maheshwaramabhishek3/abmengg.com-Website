@@ -128,7 +128,8 @@ const formatDate = (date: string) =>
 		</div>
 		<div class="updates-actions">
 			<p class="updates-status" role="status" aria-live="polite">
-				Showing {initialUpdates.length} of {updates.length} posts.
+				<span class="updates-spinner" data-updates-spinner aria-hidden="true" hidden></span>
+				<span data-updates-status>Showing {initialUpdates.length} of {updates.length} posts.</span>
 			</p>
 		</div>
 		<div class="updates-sentinel" data-updates-sentinel aria-hidden="true"></div>
@@ -154,17 +155,21 @@ const formatDate = (date: string) =>
 	const batchSize = 4;
 	const grid = document.querySelector<HTMLElement>('#updates-grid');
 	const sentinel = document.querySelector<HTMLElement>('[data-updates-sentinel]');
-	const status = document.querySelector<HTMLElement>('.updates-status');
+	const status = document.querySelector<HTMLElement>('[data-updates-status]');
+	const spinner = document.querySelector<HTMLElement>('[data-updates-spinner]');
 
 	if (
 		!(grid instanceof HTMLElement) ||
 		!(sentinel instanceof HTMLElement) ||
-		!(status instanceof HTMLElement)
+		!(status instanceof HTMLElement) ||
+		!(spinner instanceof HTMLElement)
 	) {
 		throw new Error('Updates page controls are missing.');
 	}
 
 	let visibleCount = grid.querySelectorAll('.update-card').length;
+	let isComplete = visibleCount >= sortedUpdates.length;
+	let isLoading = false;
 	let embedScriptPromise: Promise<void> | null = null;
 
 	const formatDate = (date: string) =>
@@ -264,22 +269,34 @@ const formatDate = (date: string) =>
 		status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts. Instagram embeds could not load; use the links in each post to view them.`;
 	};
 
-	const appendUpdates = (nextUpdates: Update[]) => {
-		if (nextUpdates.length === 0) return;
+	const appendUpdates = async (nextUpdates: Update[]) => {
+		if (nextUpdates.length === 0 || isLoading) return;
 
-		grid.append(...nextUpdates.map(createUpdateCard));
-		visibleCount += nextUpdates.length;
+		isLoading = true;
+		spinner.hidden = false;
+		status.textContent = 'Loading more posts...';
 
-		status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts.`;
-		void loadInstagramEmbeds().catch(reportEmbedError);
+		try {
+			await new Promise<void>((resolve) => {
+				requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+			});
+			grid.append(...nextUpdates.map(createUpdateCard));
+			visibleCount += nextUpdates.length;
+			await loadInstagramEmbeds();
+			status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts.`;
+		} catch (error) {
+			reportEmbedError(error);
+		} finally {
+			spinner.hidden = true;
+			isLoading = false;
+		}
 	};
 
 	void loadInstagramEmbeds().catch(reportEmbedError);
 
-	let isComplete = visibleCount >= sortedUpdates.length;
 	let observer: IntersectionObserver;
 	const handleUserScroll = () => {
-		if (!isComplete) observer.observe(sentinel);
+		if (!isComplete && !isLoading) observer.observe(sentinel);
 	};
 	const handleKeyboardScroll = (event: KeyboardEvent) => {
 		if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) {
@@ -296,15 +313,16 @@ const formatDate = (date: string) =>
 
 	observer = new IntersectionObserver(
 		(entries) => {
-			if (!entries.some((entry) => entry.isIntersecting)) return;
+			if (isLoading || !entries.some((entry) => entry.isIntersecting)) return;
 			observer.unobserve(sentinel);
 			if (visibleCount >= sortedUpdates.length) {
 				stopObserving();
 				return;
 			}
 
-			appendUpdates(sortedUpdates.slice(visibleCount, visibleCount + batchSize));
-			if (visibleCount >= sortedUpdates.length) stopObserving();
+			const nextUpdates = sortedUpdates.slice(visibleCount, visibleCount + batchSize);
+			void appendUpdates(nextUpdates);
+			if (visibleCount + nextUpdates.length >= sortedUpdates.length) stopObserving();
 		},
 		{ rootMargin: '200px 0px' },
 	);
@@ -392,6 +410,7 @@ const formatDate = (date: string) =>
 	.updates-status {
 		display: inline-flex;
 		align-items: center;
+		gap: 0.55rem;
 		padding: 0.55rem 0.85rem;
 		border: 1px solid var(--color-border);
 		border-radius: 999px;
@@ -402,6 +421,31 @@ const formatDate = (date: string) =>
 		font-weight: 650;
 		line-height: 1.3;
 		text-align: center;
+	}
+
+	.updates-spinner {
+		width: 1rem;
+		height: 1rem;
+		border: 2px solid var(--color-border);
+		border-top-color: var(--color-blue);
+		border-radius: 50%;
+		animation: updates-spinner-rotate 0.7s linear infinite;
+	}
+
+	.updates-spinner[hidden] {
+		display: none;
+	}
+
+	@keyframes updates-spinner-rotate {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.updates-spinner {
+			animation: none;
+		}
 	}
 
 	.social-updates {
