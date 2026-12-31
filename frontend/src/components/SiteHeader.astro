@@ -9,6 +9,7 @@ const links = [
 	{ label: 'Services', path: '/services/', icon: 'services' },
 	{ label: 'About', path: '/about/', icon: 'about' },
 	{ label: 'Milestones', path: '/milestones/', icon: 'milestones' },
+	{ label: 'Updates', path: '/updates/', icon: 'updates' },
 	{ label: 'Gallery', path: '/gallery/', icon: 'gallery' },
 	{ label: 'Careers', path: '/careers/', icon: 'careers' },
 	{ label: 'Contact', path: '/contact/', icon: 'contact' },
@@ -18,9 +19,42 @@ const currentPath = (Astro.url.pathname.startsWith(basePath)
 	? `/${Astro.url.pathname.slice(basePath.length)}`
 	: Astro.url.pathname
 ).replace(/\/+$/, '') || '/';
+const siteBaseUrl = new URL(basePath, Astro.site);
+const routePath = currentPath === '/' ? '' : `${currentPath.replace(/^\/+/, '')}/`;
+const currentPageUrl = new URL(routePath, siteBaseUrl).href;
+const languages = [
+	{ label: 'English', nativeLabel: 'English', code: 'en' },
+	{ label: 'Telugu', nativeLabel: 'తెలుగు', code: 'te' },
+	{ label: 'Hindi', nativeLabel: 'हिन्दी', code: 'hi' },
+] as const;
 ---
 
 <header class="site-header">
+	<div class="language-bar">
+		<div class="container language-inner" role="group" aria-label="Translate this page with Google Translate">
+			<span class="language-label">Choose language:</span>
+			{languages.map((language) => {
+				const translateUrl = new URL('https://translate.google.com/translate');
+				translateUrl.searchParams.set('hl', language.code);
+				translateUrl.searchParams.set('sl', 'auto');
+				translateUrl.searchParams.set('tl', language.code);
+				translateUrl.searchParams.set('u', currentPageUrl);
+
+				return (
+					<a
+						class="language-option"
+						href={translateUrl.href}
+						lang={language.code}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`Open ${language.label} translation in Google Translate (opens in a new tab)`}
+					>
+						{language.nativeLabel}
+					</a>
+				);
+			})}
+		</div>
+	</div>
 	<div class="container header-inner">
 		<a class="brand" href={basePath} aria-label="Vishwakarma ABM Engineering Group home">
 			<Image

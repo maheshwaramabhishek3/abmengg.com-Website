@@ -1,0 +1,363 @@
+---
+import updates from '../data/updates.json';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const sortedUpdates = [...updates].sort((first, second) => second.date.localeCompare(first.date));
+const initialUpdates = sortedUpdates.slice(0, 4);
+const formatDate = (date: string) =>
+	new Intl.DateTimeFormat('en-IN', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC',
+	}).format(new Date(`${date}T00:00:00Z`));
+---
+
+<SiteLayout
+	title="Updates | Vishwakarma ABM Engineering Group"
+	description="Read the latest project news and Instagram updates from Vishwakarma ABM Engineering Group."
+>
+	<section class="page-intro updates-intro">
+		<div class="container">
+			<p class="eyebrow"><span></span> News & updates</p>
+			<h1>Updates from our work.</h1>
+			<p>
+				Follow our latest projects, site work, and company news. Newer updates appear first.
+			</p>
+		</div>
+	</section>
+
+	<section class="container updates-content" aria-label="Instagram updates">
+		<div class="updates-grid" id="updates-grid">
+			{initialUpdates.map((update) => (
+				<article class="update-card">
+					<header class="update-card-header">
+						<h2>
+							<time datetime={update.date}>{formatDate(update.date)}</time>
+						</h2>
+						<span class="update-card-label">{update.label}</span>
+					</header>
+					<blockquote
+						class="instagram-media update-embed"
+						data-instgrm-permalink={update.permalink}
+						data-instgrm-version="14"
+					>
+						<div>
+							<a href={update.permalink} target="_blank" rel="noopener noreferrer">
+								View this post on Instagram
+							</a>
+						</div>
+					</blockquote>
+				</article>
+			))}
+		</div>
+		<div class="updates-actions">
+			<p class="updates-status" role="status" aria-live="polite">
+				Showing {initialUpdates.length} of {updates.length} posts.
+			</p>
+		</div>
+		<div class="updates-sentinel" data-updates-sentinel aria-hidden="true"></div>
+	</section>
+</SiteLayout>
+
+<script>
+	import updates from '../data/updates.json';
+
+	type Update = (typeof updates)[number];
+	const sortedUpdates = [...updates].sort((first, second) => second.date.localeCompare(first.date));
+
+	declare global {
+		interface Window {
+			instgrm?: {
+				Embeds?: {
+					process: () => void;
+				};
+			};
+		}
+	}
+
+	const batchSize = 4;
+	const grid = document.querySelector<HTMLElement>('#updates-grid');
+	const sentinel = document.querySelector<HTMLElement>('[data-updates-sentinel]');
+	const status = document.querySelector<HTMLElement>('.updates-status');
+
+	if (
+		!(grid instanceof HTMLElement) ||
+		!(sentinel instanceof HTMLElement) ||
+		!(status instanceof HTMLElement)
+	) {
+		throw new Error('Updates page controls are missing.');
+	}
+
+	let visibleCount = grid.querySelectorAll('.update-card').length;
+	let embedScriptPromise: Promise<void> | null = null;
+
+	const formatDate = (date: string) =>
+		new Intl.DateTimeFormat('en-IN', {
+			day: 'numeric',
+			month: 'long',
+			year: 'numeric',
+			timeZone: 'UTC',
+		}).format(new Date(`${date}T00:00:00Z`));
+
+	const createUpdateCard = (update: Update) => {
+		const article = document.createElement('article');
+		article.className = 'update-card';
+
+		const header = document.createElement('header');
+		header.className = 'update-card-header';
+
+		const heading = document.createElement('h2');
+		const time = document.createElement('time');
+		time.dateTime = update.date;
+		time.textContent = formatDate(update.date);
+		heading.append(time);
+
+		const label = document.createElement('span');
+		label.className = 'update-card-label';
+		label.textContent = update.label;
+		header.append(heading, label);
+
+		const embed = document.createElement('blockquote');
+		embed.className = 'instagram-media update-embed';
+		embed.dataset.instgrmPermalink = update.permalink;
+		embed.dataset.instgrmVersion = '14';
+
+		const fallback = document.createElement('div');
+		const link = document.createElement('a');
+		link.href = update.permalink;
+		link.target = '_blank';
+		link.rel = 'noopener noreferrer';
+		link.textContent = 'View this post on Instagram';
+		fallback.append(link);
+		embed.append(fallback);
+
+		article.append(header, embed);
+		return article;
+	};
+
+	const loadInstagramEmbeds = async () => {
+		const existingEmbeds = window.instgrm?.Embeds;
+		if (existingEmbeds) {
+			existingEmbeds.process();
+			return;
+		}
+
+		if (!embedScriptPromise) {
+			embedScriptPromise = new Promise<void>((resolve, reject) => {
+				const script = document.createElement('script');
+				script.async = true;
+				script.src = 'https://www.instagram.com/embed.js';
+				script.addEventListener(
+					'load',
+					() => {
+						const embeds = window.instgrm?.Embeds;
+						if (!embeds) {
+							reject(new Error('Instagram embed API was unavailable after loading its script.'));
+							return;
+						}
+
+						try {
+							embeds.process();
+							resolve();
+						} catch (error) {
+							reject(error);
+						}
+					},
+					{ once: true },
+				);
+				script.addEventListener(
+					'error',
+					() => {
+						script.remove();
+						reject(new Error('Failed to load the Instagram embed script.'));
+					},
+					{ once: true },
+				);
+				document.head.append(script);
+			}).catch((error: unknown) => {
+				embedScriptPromise = null;
+				throw error;
+			});
+		}
+
+		await embedScriptPromise;
+	};
+
+	const reportEmbedError = (error: unknown) => {
+		console.error('Instagram updates could not be embedded.', error);
+		status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts. Instagram embeds could not load; use the links in each post to view them.`;
+	};
+
+	const appendUpdates = (nextUpdates: Update[]) => {
+		if (nextUpdates.length === 0) return;
+
+		grid.append(...nextUpdates.map(createUpdateCard));
+		visibleCount += nextUpdates.length;
+
+		status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts.`;
+		void loadInstagramEmbeds().catch(reportEmbedError);
+	};
+
+	void loadInstagramEmbeds().catch(reportEmbedError);
+
+	let isComplete = visibleCount >= sortedUpdates.length;
+	let observer: IntersectionObserver;
+	const handleUserScroll = () => {
+		if (!isComplete) observer.observe(sentinel);
+	};
+	const handleKeyboardScroll = (event: KeyboardEvent) => {
+		if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) {
+			handleUserScroll();
+		}
+	};
+	const stopObserving = () => {
+		isComplete = true;
+		observer.disconnect();
+		window.removeEventListener('wheel', handleUserScroll);
+		window.removeEventListener('touchmove', handleUserScroll);
+		window.removeEventListener('keydown', handleKeyboardScroll);
+	};
+
+	observer = new IntersectionObserver(
+		(entries) => {
+			if (!entries.some((entry) => entry.isIntersecting)) return;
+			observer.unobserve(sentinel);
+			if (visibleCount >= sortedUpdates.length) {
+				stopObserving();
+				return;
+			}
+
+			appendUpdates(sortedUpdates.slice(visibleCount, visibleCount + batchSize));
+			if (visibleCount >= sortedUpdates.length) stopObserving();
+		},
+		{ rootMargin: '200px 0px' },
+	);
+	if (window.scrollY > 0) observer.observe(sentinel);
+	window.addEventListener('wheel', handleUserScroll, { passive: true });
+	window.addEventListener('touchmove', handleUserScroll, { passive: true });
+	window.addEventListener('keydown', handleKeyboardScroll);
+</script>
+
+<style>
+	.updates-intro {
+		background: var(--surface-hero);
+	}
+
+	.updates-intro h1 {
+		max-width: 32ch;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		letter-spacing: -0.065em;
+		line-height: 1.02;
+	}
+
+	.updates-intro .container > p:last-child {
+		max-width: 44rem;
+		color: var(--color-muted);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	:global(#main-content > section.container.updates-content:not(.track-record):not(.hero)) {
+		background-color: transparent;
+		padding: 1.25rem 0 3rem;
+	}
+
+	.updates-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	:global(.updates-grid .update-card) {
+		min-width: 0;
+		padding: clamp(0.75rem, 2vw, 1.15rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+		background: var(--color-surface);
+		box-shadow: 0 0.35rem 1rem rgb(20 38 74 / 7%);
+	}
+
+	:global(.updates-grid .update-card-header) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-bottom: 0.85rem;
+	}
+
+	:global(.updates-grid .update-card-header h2) {
+		margin: 0;
+		color: var(--color-blue-dark);
+		font-size: 1rem;
+	}
+
+	:global(.updates-grid .update-card-label) {
+		color: var(--color-muted);
+		font-size: 0.78rem;
+		font-weight: 650;
+		text-align: right;
+	}
+
+	:global(.updates-grid .update-embed) {
+		width: 100% !important;
+		min-width: 0 !important;
+		max-width: 540px !important;
+		margin: 0 auto !important;
+	}
+
+	.updates-actions {
+		display: grid;
+		justify-items: center;
+		gap: 0.65rem;
+		margin-top: 1.5rem;
+	}
+
+	.updates-sentinel {
+		height: 1px;
+	}
+
+	.updates-status {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.55rem 0.85rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: var(--color-surface);
+		color: var(--color-ink);
+		margin: 0;
+		font-size: 0.9rem;
+		font-weight: 650;
+		line-height: 1.3;
+		text-align: center;
+	}
+
+	@media (max-width: 1000px) {
+		.updates-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 760px) {
+		.updates-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 620px) {
+		:global(#main-content > section.container.updates-content:not(.track-record):not(.hero)) {
+			padding-top: 0.75rem;
+		}
+
+		:global(.updates-grid .update-card-header) {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+
+		:global(.updates-grid .update-card-label) {
+			text-align: left;
+		}
+	}
+</style>
