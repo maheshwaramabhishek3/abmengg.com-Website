@@ -121,7 +121,6 @@ for (const section of gallerySections) {
 								</a>
 							</figure>
 						))}
-					</div>
 						<button
 							class="button button-primary section-more-button"
 							type="button"
@@ -133,6 +132,7 @@ for (const section of gallerySections) {
 						>
 							View more photos <span aria-hidden="true">→</span>
 						</button>
+					</div>
 				</section>
 			))}
 		</div>
@@ -526,7 +526,7 @@ for (const section of gallerySections) {
 	}
 
 	.featured-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		max-width: 54rem;
 	}
 
@@ -554,7 +554,13 @@ for (const section of gallerySections) {
 	}
 
 	.section-more-button {
-		margin-top: 0.85rem;
+		width: 100%;
+		min-height: 0;
+		aspect-ratio: 4 / 3;
+		flex-direction: column;
+		gap: 0.55rem;
+		padding: 0.75rem;
+		border-radius: 0.45rem;
 	}
 
 	.button {
@@ -890,6 +896,10 @@ for (const section of gallerySections) {
 	@media (max-width: 850px) {
 		.gallery-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.featured-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 
