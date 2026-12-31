@@ -4,7 +4,7 @@ import surveyingServiceImage from '../assets/gallery/abms-01.jpg';
 import elevationServiceImage from '../assets/gallery/elevation-02.jpg';
 import structuralServiceImage from '../assets/gallery/structural-02.jpg';
 import surveyingSite from '../assets/surveying-site.jpg';
-import heroLogoBanner from '../assets/hero-logo-banner.png';
+import companyLogo from '../assets/new-logo-2025.png';
 import { gallerySections } from '../data/gallery';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
@@ -54,11 +54,11 @@ const services = [
 	<section class="hero">
 		<div class="container hero-grid">
 			<Image
-				class="hero-logo-banner"
-				src={heroLogoBanner}
-				alt="Vishwakarma ABM Engineering Group logo over a building background"
-				width={401}
-				height={149}
+				class="hero-company-logo"
+				src={companyLogo}
+				alt="Vishwakarma ABM Engineering Group logo"
+				width={200}
+				height={200}
 				format="webp"
 				quality={82}
 				loading="eager"
@@ -472,10 +472,10 @@ const services = [
 		padding-block: clamp(4.5rem, 9vw, 7.5rem);
 	}
 
-	.hero-logo-banner {
+	.hero-company-logo {
 		grid-column: 1 / -1;
 		display: block;
-		width: min(100%, 25.0625rem);
+		width: min(100%, 12.5rem);
 		height: auto;
 		justify-self: center;
 	}
