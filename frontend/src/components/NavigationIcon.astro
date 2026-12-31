@@ -1,6 +1,6 @@
 ---
 interface Props {
-	kind: 'home' | 'services' | 'about' | 'gallery' | 'careers' | 'contact';
+	kind: 'home' | 'services' | 'about' | 'milestones' | 'gallery' | 'careers' | 'contact';
 }
 
 const { kind } = Astro.props;
@@ -36,6 +36,13 @@ const { kind } = Astro.props;
 		<>
 			<circle cx="12" cy="8" r="4" />
 			<path d="M4 21a8 8 0 0 1 16 0" />
+		</>
+	)}
+	{kind === 'milestones' && (
+		<>
+			<path d="M5 3v18M5 7h13l-2-2 2-2H5M5 15h10l-2-2 2-2H5" />
+			<circle cx="5" cy="3" r="1" />
+			<circle cx="5" cy="21" r="1" />
 		</>
 	)}
 	{kind === 'gallery' && (

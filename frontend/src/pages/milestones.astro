@@ -1,0 +1,334 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const milestones = [
+	{
+		year: '2021',
+		summary: 'Founded Vishwakarma ABM Engineering Group.',
+		groups: [
+			{
+				title: 'Architects & Engineers',
+				items: [
+					'Elevation design',
+					'Building plan modifications with 3D layout',
+					'1BHK, 2BHK, and 3BHK residential building plans',
+					'Independent house plans',
+					'Structural design for a G+2 residential building',
+				],
+			},
+			{
+				title: 'Surveying',
+				items: [
+					'Boundary levels survey and design for precast boundary walls',
+					'Area survey and partition',
+					'Column marking',
+					'Storm water drainage marking',
+				],
+			},
+		],
+	},
+	{
+		year: '2022',
+		summary: 'Expanded the range of architectural, engineering, and surveying work.',
+		groups: [
+			{
+				title: 'Architects & Engineers',
+				items: [
+					'Structural design of an independent house',
+					'G+5 apartment architecture plan',
+					'Venture 3D layout design',
+					'Commercial building plan',
+				],
+			},
+			{
+				title: 'Surveying',
+				items: [
+					'Industrial layout marking',
+					'Total Station measurements for police recruitment long jump and shot put events',
+					'Landscape design marking as per drawings',
+					'Venture layout marking',
+				],
+			},
+		],
+	},
+	{
+		year: '2023',
+		summary: 'Expanded services and carried out work beyond the home state.',
+		groups: [
+			{
+				title: 'Architects & Engineers',
+				items: ['Duplex house design', 'Advanced 3D modelling'],
+			},
+			{
+				title: 'Surveying',
+				items: [
+					'Tippan map drawing',
+					'Survey works for multinational companies',
+					'Expanded services to other states',
+				],
+			},
+		],
+	},
+	{
+		year: '2024',
+		summary: 'Recorded growth in industrial projects and client work.',
+		highlight: 'Added a BOSCH GLM 50 laser distance meter for interior-work measurements.',
+		groups: [
+			{
+				title: 'Architects & Engineers',
+				items: ['Farmhouse 3D model', 'Location map drawing'],
+			},
+			{
+				title: 'Surveying',
+				items: [
+					'28-acre hill contour survey near Bhuvanagiri Hill for earthwork-volume estimation',
+					'Topographic survey',
+					'Structural marking at Cement Corporation of India (CCI), Tandur',
+					'Deflection observation for a load test on Amberpet Bridge, Hyderabad',
+				],
+			},
+		],
+	},
+	{
+		year: '2025',
+		summary: 'Continued architectural and surveying work across Telangana and beyond.',
+		highlight: 'Added a Leica TS07 Total Station with stated 1″ (0.3 mgon) angular accuracy.',
+		groups: [
+			{
+				title: 'Architects & Engineers',
+				items: [
+					'School building structural design in Tandur',
+					'Location sketch drawing for loan approval',
+					'Architectural drawing improvements',
+					'Pharmaceutical storage hall layout for LN Pharmaceuticals, IDA Cherlapally, Hyderabad',
+					'Biodegradable plant drawings for approval in Patancheruvu, Hyderabad',
+				],
+			},
+			{
+				title: 'Surveying',
+				items: [
+					'Structural marking at Pennar Industries (PEBS Unit) and DRDO’s Research Center Imarat (APJ RCI)',
+					'Deflection observations for load tests on BHEL Bridge, Hyderabad, and the Mancheriyal bowstring girder bridge',
+					'Building surveys and net-area calculations for road-affected buildings and land',
+					'Digital topographic survey of Birla Mandir, Hyderabad',
+					'Survey work at ISKCON temple, Nampally, Hyderabad',
+					'Static points generated for an NHAI project in Khammam',
+					'1 km radius map report and area partition for DEW Industries, Gingurthy, Tandur',
+					'South Central Railway boundary survey and marking at Intekanne, Chintalpalli, Yelgur, and Nekkonda',
+				],
+			},
+		],
+	},
+	{
+		year: '2026',
+		summary: 'Continued design, survey, and layout work.',
+		highlight: 'Attended the Bhuvan Overview Training Programme at the National Remote Sensing Centre (NRSC).',
+		groups: [
+			{
+				title: 'Architects & Engineers',
+				items: [
+					'One-acre venture layout design in Tandur',
+					'Farmhouse plan',
+					'Process flow chart diagrams for GluPlus Consultants',
+					'3D building modelling and elevation for VK Laboratories',
+					'Property survey reports for banks',
+					'Architectural plans, 3D elevations, and plot layout designs',
+				],
+			},
+			{
+				title: 'Surveying',
+				items: [
+					'OBH building levels survey at IIIT Hyderabad, Gachibowli',
+					'Land boundary surveys and partition',
+					'Jubilee Hills road survey for buildings affected by road widening',
+					'Plot demarcation',
+					'South Central Railway boundary survey and marking at Mahabubabad, Warangal, Dornakal Junction, and Khammam',
+					'Solar plant inverter station equipment layout marking in Malkapur, Tandur',
+					'Solar panel layout marking in Yernagudem, Andhra Pradesh',
+					'Microsoft Data Center survey and marking in Elkatta under Sterling & Wilson',
+					'Bridge load-test deflection observations at Shiggaon and Chabbi Cross on AH47/NH48, Karnataka',
+					'Column marking for a hospital building in Mahabubabad',
+					'As-built survey for a duplex house',
+					'Industrial plant unit marking at Ramagundam Fertilizers and Chemicals Limited',
+					'Survey and marking at Maha Shiv Shakti Steel Rolling Mills, Palmakole',
+					'Factory survey and marking at Sanzyme Biologics, Karkapatla',
+					'Road over bridge marking at Gundlapochampally, Nidadavolu, and Bolarum',
+					'Demarcation and boundary survey for 35+ acres in Nomula',
+					'C+G+5 building verticality check in Tad Bun',
+				],
+			},
+		],
+	},
+];
+---
+
+<SiteLayout
+	title="Milestones | Vishwakarma ABM Engineering Group"
+	description="Explore Vishwakarma ABM Engineering Group milestones from 2021, including architectural, structural, and surveying work."
+>
+	<section class="page-intro milestones-intro">
+		<div class="container">
+			<p class="eyebrow"><span></span> Our track record</p>
+			<h1>Milestones since 2021.</h1>
+			<p>
+				A selection of the work, services, and equipment recorded in the group’s
+				history.
+			</p>
+		</div>
+	</section>
+
+	<section class="container milestones-content">
+		<div class="timeline">
+			{[...milestones].reverse().map((milestone) => (
+				<article class="milestone">
+					<div class="milestone-year">{milestone.year}</div>
+					<div class="milestone-content">
+						<h2>{milestone.summary}</h2>
+						{milestone.highlight && <p class="milestone-highlight">{milestone.highlight}</p>}
+						{milestone.groups.map((group) => (
+							<div class="milestone-group">
+								<h3>{group.title}</h3>
+								<ul>
+									{group.items.map((item) => <li>{item}</li>)}
+								</ul>
+							</div>
+						))}
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+</SiteLayout>
+
+<style>
+	.milestones-intro {
+		background: var(--surface-hero);
+	}
+
+	.milestones-intro h1 {
+		max-width: 32ch;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		letter-spacing: -0.065em;
+		line-height: 1.02;
+	}
+
+	.milestones-intro .container > p:last-child {
+		max-width: 44rem;
+		color: var(--color-muted);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	:global(#main-content > section.container.milestones-content:not(.track-record):not(.hero)) {
+		padding: 1.25rem 1.5rem 1rem;
+		border-radius: 0.75rem;
+	}
+
+	.timeline {
+		display: grid;
+		gap: 1.1rem;
+	}
+
+	.milestone {
+		display: grid;
+		grid-template-columns: 6.5rem minmax(0, 1fr);
+		gap: 1.3rem;
+	}
+
+	.milestone-year {
+		position: relative;
+		padding-top: 1.4rem;
+		color: var(--color-blue);
+		font-size: 1.25rem;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+	}
+
+	.milestone-year::after {
+		position: absolute;
+		top: 1.95rem;
+		right: -0.8rem;
+		width: 0.6rem;
+		height: 0.6rem;
+		border: 3px solid #fff;
+		border-radius: 50%;
+		background: #3e78b7;
+		box-shadow: 0 0 0 1px #b8cce1;
+		content: '';
+	}
+
+	.milestone-content {
+		padding: 1.35rem 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.6rem;
+		background:
+			linear-gradient(135deg, rgb(226 235 243 / 82%) 0%, rgb(252 253 255 / 96%) 42%, rgb(241 246 250 / 92%) 100%);
+		box-shadow:
+			0 0.35rem 0.9rem rgb(20 38 74 / 8%),
+			0 1.1rem 2.2rem rgb(20 38 74 / 6%);
+	}
+
+	.milestone-content h2 {
+		margin-bottom: 0.6rem;
+		color: var(--color-blue-dark);
+		font-size: 1.1rem;
+	}
+
+	.milestone-highlight {
+		margin-bottom: 1rem;
+		color: #405b79;
+		font-size: 0.9rem;
+		font-weight: 650;
+		line-height: 1.65;
+	}
+
+	.milestone-group + .milestone-group {
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid #e8edf4;
+	}
+
+	.milestone-group h3 {
+		margin-bottom: 0.5rem;
+		color: var(--color-blue);
+		font-size: 0.86rem;
+	}
+
+	.milestone-group ul {
+		display: grid;
+		gap: 0.4rem;
+		margin: 0;
+		padding-left: 1.2rem;
+		color: #4e5c70;
+		font-size: 0.87rem;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 620px) {
+		:global(#main-content > section.container.milestones-content:not(.track-record):not(.hero)) {
+			padding: 1rem 0.75rem 0.75rem;
+		}
+
+		.milestone {
+			grid-template-columns: 1fr;
+			gap: 0.15rem;
+			padding-left: 1rem;
+			border-left: 1px solid #ccd8e5;
+		}
+
+		.milestone-year {
+			padding-top: 0;
+		}
+
+		.milestone-year::after {
+			top: 0.38rem;
+			right: auto;
+			left: -1.32rem;
+		}
+
+		.milestone-content {
+			padding: 1.15rem;
+		}
+	}
+</style>

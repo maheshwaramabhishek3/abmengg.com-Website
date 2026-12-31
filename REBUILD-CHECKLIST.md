@@ -1,6 +1,6 @@
 # Website Rebuild Checklist
 
-- [x] Finalize sitemap: Home, Services, Gallery, About (with milestones), Contact, and Careers.
+- [x] Finalize sitemap: Home, Services, Gallery, About, Milestones, Contact, and Careers.
 - [x] Omit the generic Projects page and Instagram embeds; add an Instagram link card.
 - [x] Keep the “250+ projects” claim; curate existing content and photos.
 - [x] Set up Astro + TypeScript for static output.
