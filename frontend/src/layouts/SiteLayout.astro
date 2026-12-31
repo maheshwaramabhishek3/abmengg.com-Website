@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import logo from '../assets/new-logo-2025.png';
+import ContactIcon from '../components/ContactIcon.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 
@@ -94,7 +95,14 @@ const businessSchema = {
 			<slot />
 		</main>
 		<SiteFooter />
-		<a class="floating-contact" href={`${basePath}contact/`} aria-label="Contact us">
+		<button
+			class="floating-contact"
+			type="button"
+			aria-label="Open quick contact"
+			aria-controls="quick-contact-dialog"
+			aria-haspopup="dialog"
+			aria-expanded="false"
+		>
 			<svg
 				viewBox="0 0 24 24"
 				fill="none"
@@ -108,6 +116,98 @@ const businessSchema = {
 				<path d="M8 11h8M8 14h5" />
 			</svg>
 			<span>Contact us</span>
-		</a>
+		</button>
+		<dialog class="quick-contact-dialog" id="quick-contact-dialog" aria-labelledby="quick-contact-title">
+			<div class="quick-contact-header">
+				<h2 id="quick-contact-title">Quick Contact</h2>
+				<button class="quick-contact-close" type="button" aria-label="Close quick contact">
+					<svg
+						viewBox="0 0 24 24"
+						width="20"
+						height="20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						aria-hidden="true"
+						focusable="false"
+					>
+						<path d="m6 6 12 12M18 6 6 18" />
+					</svg>
+				</button>
+			</div>
+			<div class="quick-contact-options">
+				<a class="quick-contact-option" href="tel:+918074395383">
+					<span class="quick-contact-icon quick-contact-icon-phone">
+						<ContactIcon kind="phone" />
+					</span>
+					<span class="quick-contact-copy">
+						<strong>Call Us</strong>
+						<small>+91 80743 95383</small>
+					</span>
+				</a>
+				<a class="quick-contact-option" href="https://wa.me/918074395383">
+					<span class="quick-contact-icon quick-contact-icon-whatsapp">
+						<ContactIcon kind="whatsapp" />
+					</span>
+					<span class="quick-contact-copy">
+						<strong>WhatsApp</strong>
+						<small>Chat with us</small>
+					</span>
+				</a>
+				<a class="quick-contact-option" href="mailto:vishwakarmaabmgroups@gmail.com">
+					<span class="quick-contact-icon quick-contact-icon-email">
+						<ContactIcon kind="email" />
+					</span>
+					<span class="quick-contact-copy">
+						<strong>Email</strong>
+						<small>Send us a message</small>
+					</span>
+				</a>
+				<a class="quick-contact-all" href={`${basePath}contact/`}>View All Contact Options</a>
+			</div>
+		</dialog>
+		<script>
+	const contactDialog = document.querySelector<HTMLDialogElement>('#quick-contact-dialog');
+	const contactButton = document.querySelector<HTMLButtonElement>('.floating-contact');
+	const closeButton = contactDialog?.querySelector<HTMLButtonElement>('.quick-contact-close');
+
+	if (
+		!(contactDialog instanceof HTMLDialogElement) ||
+		!(contactButton instanceof HTMLButtonElement) ||
+		!(closeButton instanceof HTMLButtonElement)
+	) {
+		throw new Error('Quick contact controls are missing.');
+	}
+
+	contactButton.addEventListener('click', () => {
+		if (contactDialog.open) {
+			contactDialog.close();
+			return;
+		}
+
+		contactDialog.show();
+		contactButton.setAttribute('aria-expanded', 'true');
+		closeButton.focus();
+	});
+
+	closeButton.addEventListener('click', () => contactDialog.close());
+	contactDialog.addEventListener('close', () => {
+		contactButton.setAttribute('aria-expanded', 'false');
+		contactButton.focus();
+	});
+	contactDialog.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+		link.addEventListener('click', () => contactDialog.close());
+	});
+	document.addEventListener('pointerdown', (event) => {
+		if (!contactDialog.open || !(event.target instanceof Node)) return;
+		if (!contactDialog.contains(event.target) && !contactButton.contains(event.target)) {
+			contactDialog.close();
+		}
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && contactDialog.open) contactDialog.close();
+	});
+		</script>
 	</body>
 </html>
