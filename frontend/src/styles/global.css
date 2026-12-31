@@ -409,6 +409,15 @@ summary {
 	background: var(--color-linkedin-hover);
 }
 
+.button-instagram {
+	background: #c13584;
+	color: #fff;
+}
+
+.button-instagram:hover {
+	background: #a82d72;
+}
+
 .button-facebook {
 	background: #3b5998;
 	color: #fff;

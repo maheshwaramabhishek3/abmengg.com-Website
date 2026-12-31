@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import founderPortrait from '../assets/abhishek-founder.jpg';
+import ContactIcon from '../components/ContactIcon.astro';
 import LinkedInIcon from '../components/LinkedInIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
@@ -81,15 +82,45 @@ const reasons = [
 					My goal is to provide reliable, transparent, and technology-driven services
 					that meet the real needs of clients.
 				</p>
-				<a
-					class="button button-primary"
-					href="https://in.linkedin.com/in/abhishek-maheshwaram-1b8a31121"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<LinkedInIcon />
-					Connect on LinkedIn
-				</a>
+				<div class="founder-connect">
+					<h3 id="founder-connect-title">Connect with me</h3>
+					<nav class="founder-social-links" aria-labelledby="founder-connect-title">
+						<a
+							class="founder-social-link founder-social-link-linkedin"
+							href="https://in.linkedin.com/in/abhishek-maheshwaram-1b8a31121"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Abhishek on LinkedIn (opens in a new tab)"
+						>
+							<LinkedInIcon />
+						</a>
+						<a
+							class="founder-social-link founder-social-link-instagram"
+							href="https://www.instagram.com/abhishek_maheshwaram/profilecard/?igsh=MXBhOG4wdm41N2p6NA=="
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Abhishek on Instagram (opens in a new tab)"
+						>
+							<ContactIcon kind="instagram" />
+						</a>
+						<a
+							class="founder-social-link founder-social-link-email"
+							href="mailto:maheshwaram.abhishek3@gmail.com"
+							aria-label="Email Abhishek"
+						>
+							<ContactIcon kind="email" />
+						</a>
+						<a
+							class="founder-social-link founder-social-link-whatsapp"
+							href="https://wa.me/qr/CNO2ROTFGXEPM1"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Abhishek on WhatsApp (opens in a new tab)"
+						>
+							<ContactIcon kind="whatsapp" />
+						</a>
+					</nav>
+				</div>
 			</div>
 		</div>
 
@@ -224,8 +255,77 @@ const reasons = [
 		line-height: 1.45;
 	}
 
-	.founder-copy .button {
-		margin-top: 0.5rem;
+	.founder-connect {
+		margin-top: 1.25rem;
+	}
+
+	.founder-connect h3 {
+		margin-bottom: 0.65rem;
+		color: var(--color-blue-dark);
+		font-size: 0.95rem;
+	}
+
+	.founder-social-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+
+	.founder-social-link {
+		display: inline-flex;
+		width: 2.75rem;
+		height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		color: #fff;
+		transition: background-color 160ms ease, transform 160ms ease;
+	}
+
+	.founder-social-link:hover {
+		transform: translateY(-1px);
+	}
+
+	.founder-social-link:focus-visible {
+		outline: 3px solid var(--color-blue-dark);
+		outline-offset: 3px;
+	}
+
+	.founder-social-link svg {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	.founder-social-link-linkedin {
+		background: var(--color-linkedin);
+	}
+
+	.founder-social-link-linkedin:hover {
+		background: var(--color-linkedin-hover);
+	}
+
+	.founder-social-link-instagram {
+		background: #c13584;
+	}
+
+	.founder-social-link-instagram:hover {
+		background: #a82d72;
+	}
+
+	.founder-social-link-email {
+		background: var(--color-email);
+	}
+
+	.founder-social-link-email:hover {
+		background: var(--color-email-hover);
+	}
+
+	.founder-social-link-whatsapp {
+		background: var(--color-whatsapp);
+	}
+
+	.founder-social-link-whatsapp:hover {
+		background: var(--color-whatsapp-hover);
 	}
 
 	.story-grid {
