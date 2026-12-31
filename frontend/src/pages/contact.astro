@@ -127,6 +127,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	}
 
 	.contact-card {
+		min-width: 0;
 		padding: clamp(1.35rem, 3vw, 2rem);
 		border: 1px solid var(--color-border);
 		border-radius: 0.65rem;
@@ -167,6 +168,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		margin-bottom: 0.55rem;
 		color: var(--color-blue-dark);
 		font-size: 0.86rem;
+	}
+
+	.contact-methods > div,
+	.contact-methods a.button span {
+		min-width: 0;
+	}
+
+	.contact-methods a.button span {
+		overflow-wrap: anywhere;
 	}
 
 	.contact-methods a:not(.button) {
@@ -232,7 +242,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	@media (max-width: 760px) {
 		.contact-methods,
 		.contact-location {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.map-frame {

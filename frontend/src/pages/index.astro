@@ -4,7 +4,7 @@ import surveyingServiceImage from '../assets/gallery/abms-01.jpg';
 import elevationServiceImage from '../assets/gallery/elevation-02.jpg';
 import structuralServiceImage from '../assets/gallery/structural-02.jpg';
 import surveyingSite from '../assets/surveying-site.jpg';
-import companyLogo from '../assets/abmengg-logo-2025.jpg';
+import companyLogo from '../assets/abmengg-logo-2025-transparent.webp';
 import { gallerySections } from '../data/gallery';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
@@ -53,45 +53,50 @@ const services = [
 >
 	<section class="hero">
 		<div class="container hero-grid">
-			<Image
-				class="hero-company-logo"
-				src={companyLogo}
-				alt="Vishwakarma ABM Engineering Group logo"
-				width={200}
-				height={200}
-				format="webp"
-				quality={82}
-				loading="eager"
-			/>
-			<div class="hero-copy">
-				<p class="eyebrow"><span></span> Engineering & design services in Hyderabad</p>
-				<h1>Vishwakarma ABM<br /><span>Engineering Group</span></h1>
-				<p class="hero-tagline">Building dreams. Engineering excellence.</p>
-				<p class="hero-description">{description}</p>
-				<div class="hero-actions">
-					<a class="button button-primary" href="#services">
-						Explore our services <span aria-hidden="true">→</span>
-					</a>
-					<a class="button button-secondary" href={`${basePath}contact/`}>
-						Talk to our team
-					</a>
-				</div>
-				<p class="hero-note">Planning · Design · Surveying</p>
+			<div class="hero-logo-lockup">
+				<Image
+					class="hero-company-logo"
+					src={companyLogo}
+					alt="Vishwakarma ABM Engineering Group logo"
+					width={400}
+					height={206}
+					format="webp"
+					quality={82}
+					loading="eager"
+				/>
+				<span class="hero-logo-since">Since 2021</span>
 			</div>
-
-			<figure class="hero-visual">
-				<div class="hero-visual-frame">
-					<Image
-						src={surveyingSite}
-						alt="A Leica total station at a construction and surveying site."
-						width={720}
-						format="webp"
-						quality={82}
-						loading="eager"
-					/>
+			<div class="hero-content-panel">
+				<div class="hero-copy">
+					<p class="eyebrow"><span></span> Engineering & design services in Hyderabad</p>
+					<h1>Vishwakarma ABM<br /><span>Engineering Group</span></h1>
+					<p class="hero-tagline">Building dreams. Engineering excellence.</p>
+					<p class="hero-description">{description}</p>
+					<div class="hero-actions">
+						<a class="button button-primary" href="#services">
+							Explore our services <span aria-hidden="true">→</span>
+						</a>
+						<a class="button button-secondary" href={`${basePath}contact/`}>
+							Talk to our team
+						</a>
+					</div>
+					<p class="hero-note">Planning · Design · Surveying</p>
 				</div>
-				<figcaption>Precision surveying, built into every project.</figcaption>
-			</figure>
+
+				<figure class="hero-visual">
+					<div class="hero-visual-frame">
+						<Image
+							src={surveyingSite}
+							alt="A Leica total station at a construction and surveying site."
+							width={720}
+							format="webp"
+							quality={82}
+							loading="eager"
+						/>
+					</div>
+					<figcaption>Precision surveying, built into every project.</figcaption>
+				</figure>
+			</div>
 		</div>
 	</section>
 
@@ -141,7 +146,7 @@ const services = [
 				<h2>Experience built on completed work.</h2>
 			</div>
 			<div class="project-stat">
-				<strong>250<span>+</span></strong>
+				<strong>500<span>+</span></strong>
 				<span>projects successfully completed</span>
 			</div>
 		</div>
@@ -443,7 +448,6 @@ const services = [
 	.hero {
 		position: relative;
 		overflow: hidden;
-		background: var(--surface-hero);
 	}
 
 	.hero::after {
@@ -466,22 +470,56 @@ const services = [
 		z-index: 1;
 		display: grid;
 		min-height: 39rem;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: 1.25rem;
+		padding-block: 0 1.5rem;
+	}
+
+	.hero-content-panel {
+		display: grid;
 		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
 		align-items: center;
 		gap: 3rem;
-		padding-block: clamp(4.5rem, 9vw, 7.5rem);
+		padding: clamp(1.25rem, 3vw, 2.25rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+		background: var(--color-surface);
+		box-shadow: 0 1rem 3rem rgb(20 38 74 / 6%);
+	}
+
+	.hero-logo-lockup {
+		grid-column: 1 / -1;
+		position: relative;
+		display: block;
+		width: min(100%, 25rem);
+		justify-self: center;
 	}
 
 	.hero-company-logo {
-		grid-column: 1 / -1;
 		display: block;
-		width: min(100%, 12.5rem);
+		width: 100%;
 		height: auto;
-		justify-self: center;
+		border-radius: 1rem;
+	}
+
+	.hero-logo-since {
+		position: absolute;
+		inset-inline: 0;
+		bottom: 0.2rem;
+		color: #14264a;
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1;
+		text-align: center;
 	}
 
 	.hero-copy {
 		max-width: 48rem;
+	}
+
+	.hero-copy h1 {
+		font-size: clamp(2.35rem, 5vw, 4.5rem);
 	}
 
 	.eyebrow {
@@ -596,6 +634,19 @@ const services = [
 		padding-block: clamp(4.5rem, 8vw, 7rem);
 	}
 
+	.services.section-space {
+		padding-top: 1.5rem;
+		padding-bottom: 1.5rem;
+	}
+
+	.gallery-preview.section-space {
+		padding-block: clamp(2rem, 4vw, 3rem);
+	}
+
+	.services > .container {
+		border-radius: 0.75rem;
+	}
+
 	.contact-section {
 		padding-top: 0;
 	}
@@ -637,7 +688,9 @@ const services = [
 		border: 1px solid var(--color-border);
 		border-radius: 0.6rem;
 		background: var(--color-surface);
-		box-shadow: 0 0.75rem 2rem rgb(20 38 74 / 4%);
+		box-shadow:
+			0 1rem 2rem rgb(20 38 74 / 15%),
+			0 0.25rem 0.75rem rgb(20 38 74 / 10%);
 	}
 
 	.service-card-media {
@@ -659,6 +712,7 @@ const services = [
 		flex-direction: column;
 		align-items: flex-start;
 		padding: clamp(1.35rem, 2.8vw, 2rem);
+		background: rgb(226 235 243 / 72%);
 	}
 
 	.service-number {
@@ -705,7 +759,7 @@ const services = [
 		align-items: center;
 		justify-content: space-between;
 		gap: 2rem;
-		padding-block: clamp(3rem, 6vw, 4.75rem);
+		padding-block: clamp(2rem, 4vw, 3rem);
 	}
 
 	.eyebrow-light {
@@ -728,7 +782,7 @@ const services = [
 
 	.project-stat strong {
 		color: #fff;
-		font-size: clamp(3.2rem, 6vw, 5rem);
+		font-size: clamp(7rem, 21vw, 18.4rem);
 		font-weight: 760;
 		letter-spacing: -0.07em;
 		line-height: 1;
@@ -736,6 +790,7 @@ const services = [
 
 	.project-stat strong span {
 		color: #8db9e8;
+		font-size: 0.8em;
 	}
 
 	.project-stat > span {
@@ -898,7 +953,7 @@ const services = [
 
 	.gallery-preview-actions button:hover {
 		border-color: var(--color-blue);
-		background: var(--color-warm-soft);
+		background: var(--color-surface-soft);
 	}
 
 	.contact-panel {
@@ -924,6 +979,10 @@ const services = [
 	@media (max-width: 850px) {
 		.hero-grid {
 			min-height: auto;
+			gap: 1.25rem;
+		}
+
+		.hero-content-panel {
 			grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.7fr);
 			gap: 1.5rem;
 		}
@@ -949,8 +1008,17 @@ const services = [
 	@media (max-width: 620px) {
 		.hero-grid {
 			grid-template-columns: 1fr;
-			gap: 3rem;
-			padding-block: 4rem 3.5rem;
+			gap: 1.25rem;
+			padding-block: 0 1.5rem;
+		}
+
+		.hero-content-panel {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.hero-copy h1 {
+			font-size: clamp(2rem, 8.5vw, 3rem);
 		}
 
 		h1 {
@@ -974,6 +1042,27 @@ const services = [
 		}
 
 		.project-stat {
+			width: 100%;
+			min-width: 0;
+			padding-top: 1.25rem;
+			padding-left: 0;
+			border-top: 1px solid rgb(255 255 255 / 24%);
+			border-left: 0;
+		}
+
+		.project-stat strong {
+			font-size: 43.5vw;
+		}
+	}
+
+	@media (max-width: 680px) {
+		.track-record-inner {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.project-stat {
+			width: 100%;
 			min-width: 0;
 			padding-top: 1.25rem;
 			padding-left: 0;

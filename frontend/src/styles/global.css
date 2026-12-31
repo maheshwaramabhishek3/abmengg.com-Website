@@ -7,7 +7,7 @@
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	color: #17233b;
-	background: var(--color-canvas);
+	background: transparent;
 	--color-canvas: #eef2f6;
 	--color-ink: #17233b;
 	--color-muted: #5c6978;
@@ -19,7 +19,6 @@
 	--color-surface-soft: #e9eef4;
 	--color-surface-cool: #e2ebf3;
 	--color-warm: #a86b43;
-	--color-warm-soft: #f1e5d7;
 	--color-focus: #a45e32;
 	--color-phone: #2d5e86;
 	--color-phone-hover: #234969;
@@ -32,7 +31,7 @@
 	--surface-hero:
 		radial-gradient(ellipse at 86% 20%, rgb(61 112 157 / 13%), transparent 34rem),
 		radial-gradient(ellipse at 0% 100%, rgb(168 107 67 / 5%), transparent 28rem),
-		linear-gradient(125deg, #f7f9fc 8%, #e8eef5 100%);
+		linear-gradient(125deg, rgb(247 249 252 / 45%) 8%, rgb(232 238 245 / 45%) 100%);
 	--content-width: 1180px;
 }
 
@@ -48,6 +47,30 @@ html {
 body {
 	min-width: 320px;
 	margin: 0;
+	background-color: var(--color-canvas);
+	background-image:
+		linear-gradient(rgb(238 242 246 / 48%), rgb(238 242 246 / 48%)),
+		url('../assets/site-background.webp');
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-attachment: fixed;
+}
+
+#main-content > section:not(.track-record):not(.hero):not(.gallery-preview) > .container:not(.contact-panel),
+#main-content > section.container:not(.track-record):not(.hero),
+#main-content > .container {
+	background-color: var(--color-surface);
+	padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+#main-content > section.container:not(.track-record):not(.hero),
+#main-content > .container {
+	padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+#main-content > section.container.services-content:not(.track-record):not(.hero) {
+	padding-bottom: 1.5rem;
 }
 
 a {
@@ -218,7 +241,7 @@ summary {
 
 .button-secondary:hover {
 	border-color: var(--color-blue);
-	background: var(--color-warm-soft);
+	background: var(--color-surface-soft);
 }
 
 .button-light {
@@ -227,7 +250,7 @@ summary {
 }
 
 .button-light:hover {
-	background: var(--color-warm-soft);
+	background: var(--color-surface-soft);
 }
 
 .button-phone {
@@ -404,6 +427,7 @@ main#main-content > :last-child {
 }
 
 .site-footer {
+	margin-top: 1rem;
 	border-top: 1px solid var(--color-border);
 	background: var(--color-surface);
 }
