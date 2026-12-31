@@ -2,10 +2,16 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-const iconSource = await readFile(new URL('../public/favicon.svg', import.meta.url));
+const iconSource = await readFile(new URL('../src/assets/new-logo-2025.png', import.meta.url));
 const sizes = [16, 32, 48];
 const images = await Promise.all(
-	sizes.map((size) => sharp(iconSource).resize(size, size).png().toBuffer()),
+	sizes.map((size) =>
+		sharp(iconSource)
+			.resize(size, size, { fit: 'contain', background: '#ffffff' })
+			.flatten({ background: '#ffffff' })
+			.png()
+			.toBuffer(),
+	),
 );
 
 const directory = Buffer.alloc(6 + sizes.length * 16);
@@ -30,8 +36,9 @@ await writeFile(
 	Buffer.concat([directory, ...images]),
 );
 await sharp(iconSource)
-	.resize(180, 180)
+	.resize(180, 180, { fit: 'contain', background: '#ffffff' })
+	.flatten({ background: '#ffffff' })
 	.png()
 	.toFile(fileURLToPath(new URL('../public/apple-touch-icon.png', import.meta.url)));
 
-console.log('Generated 16, 32, and 48 px favicon.ico entries and a 180 px Apple touch icon.');
+console.log('Generated logo-based 16, 32, and 48 px favicon.ico entries and a 180 px Apple touch icon.');
