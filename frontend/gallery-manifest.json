@@ -1,0 +1,352 @@
+{
+  "sections": [
+    {
+      "id": "abmc",
+      "title": "Photos ABMC",
+      "images": [
+        {
+          "file": "abmc-01.jpg",
+          "alt": "ABMC project photo 1"
+        },
+        {
+          "file": "abmc-02.jpg",
+          "alt": "ABMC project photo 2"
+        },
+        {
+          "file": "abmc-03.jpg",
+          "alt": "ABMC project photo 3"
+        },
+        {
+          "file": "abmc-04.jpg",
+          "alt": "ABMC project photo 4"
+        },
+        {
+          "file": "abmc-05.jpg",
+          "alt": "ABMC project photo 5"
+        },
+        {
+          "file": "abmc-06.jpg",
+          "alt": "ABMC project photo 6"
+        },
+        {
+          "file": "abmc-07.jpg",
+          "alt": "ABMC project photo 7"
+        },
+        {
+          "file": "abmc-08.jpg",
+          "alt": "ABMC project photo 8"
+        },
+        {
+          "file": "abmc-09.jpg",
+          "alt": "ABMC project photo 9"
+        },
+        {
+          "file": "abmc-10.jpg",
+          "alt": "ABMC project photo 10"
+        },
+        {
+          "file": "abmc-11.jpg",
+          "alt": "ABMC project photo 11"
+        },
+        {
+          "file": "abmc-12.jpg",
+          "alt": "ABMC project photo 12"
+        },
+        {
+          "file": "abmc-13.jpg",
+          "alt": "ABMC project photo 13"
+        },
+        {
+          "file": "abmc-14.jpg",
+          "alt": "ABMC project photo 14"
+        },
+        {
+          "file": "abmc-15.jpg",
+          "alt": "ABMC project photo 15"
+        },
+        {
+          "file": "abmc-16.jpg",
+          "alt": "ABMC project photo 16"
+        },
+        {
+          "file": "abmc-17.jpg",
+          "alt": "ABMC project photo 17"
+        },
+        {
+          "file": "abmc-18.jpg",
+          "alt": "ABMC project photo 18"
+        },
+        {
+          "file": "abmc-19.jpg",
+          "alt": "ABMC project photo 19"
+        },
+        {
+          "file": "abmc-20.png",
+          "alt": "ABMC project photo 20"
+        }
+      ]
+    },
+    {
+      "id": "abms",
+      "title": "Photos ABMS",
+      "images": [
+        {
+          "file": "abms-01.jpg",
+          "alt": "ABMS surveying photo 1"
+        },
+        {
+          "file": "abms-02.jpg",
+          "alt": "ABMS surveying photo 2"
+        },
+        {
+          "file": "abms-03.jpg",
+          "alt": "ABMS surveying photo 3"
+        },
+        {
+          "file": "abms-04.jpg",
+          "alt": "ABMS surveying photo 4"
+        },
+        {
+          "file": "abms-05.jpg",
+          "alt": "ABMS surveying photo 5"
+        },
+        {
+          "file": "abms-06.jpg",
+          "alt": "ABMS surveying photo 6"
+        },
+        {
+          "file": "abms-07.jpg",
+          "alt": "ABMS surveying photo 7"
+        },
+        {
+          "file": "abms-08.jpg",
+          "alt": "ABMS surveying photo 8"
+        },
+        {
+          "file": "abms-09.jpg",
+          "alt": "ABMS surveying photo 9"
+        },
+        {
+          "file": "abms-10.jpg",
+          "alt": "ABMS surveying photo 10"
+        },
+        {
+          "file": "abms-11.jpg",
+          "alt": "ABMS surveying photo 11"
+        },
+        {
+          "file": "abms-12.jpg",
+          "alt": "ABMS surveying photo 12"
+        },
+        {
+          "file": "abms-13.jpg",
+          "alt": "ABMS surveying photo 13"
+        },
+        {
+          "file": "abms-14.jpg",
+          "alt": "ABMS surveying photo 14"
+        },
+        {
+          "file": "abms-15.jpg",
+          "alt": "ABMS surveying photo 15"
+        },
+        {
+          "file": "abms-16.jpg",
+          "alt": "ABMS surveying photo 16"
+        },
+        {
+          "file": "abms-17.jpg",
+          "alt": "ABMS surveying photo 17"
+        },
+        {
+          "file": "abms-18.jpg",
+          "alt": "ABMS surveying photo 18"
+        },
+        {
+          "file": "abms-19.jpg",
+          "alt": "ABMS surveying photo 19"
+        },
+        {
+          "file": "abms-20.jpg",
+          "alt": "ABMS surveying photo 20"
+        }
+      ]
+    },
+    {
+      "id": "elevation",
+      "title": "3D Elevation Designing",
+      "images": [
+        {
+          "file": "elevation-01.jpg",
+          "alt": "3D elevation design 1"
+        },
+        {
+          "file": "elevation-02.jpg",
+          "alt": "3D elevation design 2"
+        },
+        {
+          "file": "elevation-03.jpg",
+          "alt": "3D elevation design 3"
+        },
+        {
+          "file": "elevation-04.jpg",
+          "alt": "3D elevation design 4"
+        },
+        {
+          "file": "elevation-05.jpg",
+          "alt": "3D elevation design 5"
+        },
+        {
+          "file": "elevation-06.jpg",
+          "alt": "3D elevation design 6"
+        },
+        {
+          "file": "elevation-07.jpg",
+          "alt": "3D elevation design 7"
+        },
+        {
+          "file": "elevation-08.jpg",
+          "alt": "3D elevation design 8"
+        },
+        {
+          "file": "elevation-09.jpg",
+          "alt": "3D elevation design 9"
+        },
+        {
+          "file": "elevation-10.jpg",
+          "alt": "3D elevation design 10"
+        },
+        {
+          "file": "elevation-11.jpg",
+          "alt": "3D elevation design 11"
+        },
+        {
+          "file": "elevation-12.jpg",
+          "alt": "3D elevation design 12"
+        },
+        {
+          "file": "elevation-13.jpg",
+          "alt": "3D elevation design 13"
+        },
+        {
+          "file": "elevation-14.jpg",
+          "alt": "3D elevation design 14"
+        },
+        {
+          "file": "elevation-15.jpg",
+          "alt": "3D elevation design 15"
+        },
+        {
+          "file": "elevation-16.jpg",
+          "alt": "3D elevation design 16"
+        },
+        {
+          "file": "elevation-17.jpg",
+          "alt": "3D elevation design 17"
+        },
+        {
+          "file": "elevation-18.jpg",
+          "alt": "3D elevation design 18"
+        },
+        {
+          "file": "elevation-19.jpg",
+          "alt": "3D elevation design 19"
+        },
+        {
+          "file": "elevation-20.jpg",
+          "alt": "3D elevation design 20"
+        },
+        {
+          "file": "elevation-21.jpg",
+          "alt": "3D elevation design 21"
+        },
+        {
+          "file": "elevation-22.jpg",
+          "alt": "3D elevation design 22"
+        },
+        {
+          "file": "elevation-23.jpg",
+          "alt": "3D elevation design 23"
+        },
+        {
+          "file": "elevation-24.jpg",
+          "alt": "3D elevation design 24"
+        },
+        {
+          "file": "elevation-25.png",
+          "alt": "3D elevation design 25"
+        },
+        {
+          "file": "elevation-26.png",
+          "alt": "3D elevation design 26"
+        },
+        {
+          "file": "elevation-27.png",
+          "alt": "3D elevation design 27"
+        },
+        {
+          "file": "elevation-28.png",
+          "alt": "3D elevation design 28"
+        }
+      ]
+    },
+    {
+      "id": "structural",
+      "title": "Structural Designing",
+      "images": [
+        {
+          "file": "structural-01.jpg",
+          "alt": "Structural design photo 1"
+        },
+        {
+          "file": "structural-02.jpg",
+          "alt": "Structural design photo 2"
+        },
+        {
+          "file": "structural-03.jpg",
+          "alt": "Structural design photo 3"
+        },
+        {
+          "file": "structural-04.jpg",
+          "alt": "Structural design photo 4"
+        },
+        {
+          "file": "structural-05.jpg",
+          "alt": "Structural design photo 5"
+        },
+        {
+          "file": "structural-06.jpg",
+          "alt": "Structural design photo 6"
+        },
+        {
+          "file": "structural-07.jpg",
+          "alt": "Structural design photo 7"
+        },
+        {
+          "file": "structural-08.jpg",
+          "alt": "Structural design photo 8"
+        },
+        {
+          "file": "structural-09.jpg",
+          "alt": "Structural design photo 9"
+        },
+        {
+          "file": "structural-10.jpg",
+          "alt": "Structural design photo 10"
+        },
+        {
+          "file": "structural-11.jpg",
+          "alt": "Structural design photo 11"
+        },
+        {
+          "file": "structural-12.jpg",
+          "alt": "Structural design photo 12"
+        },
+        {
+          "file": "structural-13.jpg",
+          "alt": "Structural design photo 13"
+        }
+      ]
+    }
+  ]
+}

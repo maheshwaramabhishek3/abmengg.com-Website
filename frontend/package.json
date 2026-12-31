@@ -10,13 +10,16 @@
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
+    "images:generate": "node ./scripts/generate-gallery-assets.mjs",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.5"
+    "astro": "^7.5.5",
+    "photoswipe": "^5.4.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,269 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const services = [
+	{
+		number: '01',
+		title: 'Architectural design',
+		intro: 'Residential and commercial design from early layouts to detailed presentations.',
+		items: [
+			'2D residential and commercial plans',
+			'3D residential and commercial plans',
+			'3D elevation design',
+			'Interior design',
+		],
+	},
+	{
+		number: '02',
+		title: 'Land and engineering survey',
+		intro:
+			'Precise site information and setting-out support for residential, commercial, and infrastructure projects.',
+		items: [
+			'Boundary and topographic surveys',
+			'Contour surveys and volume calculations',
+			'Road and surface-area surveys',
+			'Land partitions and demarcation',
+			'Building structural marking',
+			'Deflection observations for load tests',
+			'Engineering surveys for construction projects',
+			'Site surveys',
+		],
+	},
+	{
+		number: '03',
+		title: 'Structural engineering',
+		intro: 'Engineering design services for residential and commercial buildings.',
+		items: ['Structural analysis and design', 'Foundation design', 'Seismic design'],
+	},
+];
+---
+
+<SiteLayout
+	title="Services | Vishwakarma ABM Engineering Group"
+	description="Explore architectural design, land and engineering surveying, and structural engineering services from Vishwakarma ABM Engineering Group."
+>
+	<section class="page-intro">
+		<div class="container">
+			<p class="eyebrow"><span></span> Our services</p>
+			<h1>Engineering expertise, from plan to site.</h1>
+			<p>
+				We bring architectural design, structural engineering, and precise surveying
+				together to support projects at every stage.
+			</p>
+		</div>
+	</section>
+
+	<section class="container services-content">
+		<div class="service-grid">
+			{services.map((service) => (
+				<article class="service-card">
+					<span class="service-number">{service.number}</span>
+					<h2>{service.title}</h2>
+					<p>{service.intro}</p>
+					<ul>
+						{service.items.map((item) => <li>{item}</li>)}
+					</ul>
+				</article>
+			))}
+		</div>
+
+		<div class="additional-grid">
+			<article class="additional-card">
+				<p class="eyebrow"><span></span> Additional support</p>
+				<h2>Planning, permits, and consultation</h2>
+				<p>
+					We can assist with building permits, zoning regulations, legal documentation,
+					and advice on construction, renovation, and development projects.
+				</p>
+			</article>
+			<article class="additional-card coming-soon">
+				<p class="eyebrow"><span></span> In development</p>
+				<h2>Construction services</h2>
+				<p>
+					Construction services are listed as coming soon. Contact us to discuss your
+					current design or surveying requirements.
+				</p>
+			</article>
+		</div>
+
+		<div class="service-cta">
+			<div>
+				<h2>Have a project to discuss?</h2>
+				<p>Tell us what you are planning and our team will help you find the right service.</p>
+			</div>
+			<a class="button button-primary" href="/contact/">Contact our team <span aria-hidden="true">→</span></a>
+		</div>
+	</section>
+</SiteLayout>
+
+<style>
+	.page-intro {
+		padding-block: clamp(4rem, 8vw, 6.5rem);
+		background:
+			radial-gradient(ellipse at 86% 20%, rgb(91 143 205 / 13%), transparent 34rem),
+			linear-gradient(125deg, #f8fafd 8%, #edf3fa 100%);
+	}
+
+	.page-intro h1 {
+		max-width: 17ch;
+		margin-bottom: 1.1rem;
+		color: var(--color-blue-dark);
+		font-size: clamp(2.6rem, 5.3vw, 4.5rem);
+		letter-spacing: -0.065em;
+		line-height: 1.02;
+	}
+
+	.page-intro > .container > p:last-child {
+		max-width: 43rem;
+		margin-bottom: 0;
+		color: var(--color-muted);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.services-content {
+		padding-block: clamp(3rem, 6vw, 5rem);
+	}
+
+	.service-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.service-card,
+	.additional-card {
+		padding: clamp(1.35rem, 2.8vw, 2rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.6rem;
+		background: var(--color-surface);
+		box-shadow: 0 0.75rem 2rem rgb(20 38 74 / 4%);
+	}
+
+	.service-card {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.service-number {
+		display: grid;
+		width: 2.55rem;
+		aspect-ratio: 1;
+		place-items: center;
+		margin-bottom: 1.6rem;
+		border-radius: 50%;
+		background: #edf4fc;
+		color: var(--color-blue);
+		font-size: 0.73rem;
+		font-weight: 800;
+	}
+
+	h2 {
+		color: var(--color-blue-dark);
+		font-size: 1.35rem;
+		letter-spacing: -0.03em;
+	}
+
+	.service-card > p,
+	.additional-card > p:last-child {
+		color: var(--color-muted);
+		font-size: 0.92rem;
+		line-height: 1.7;
+	}
+
+	.service-card ul {
+		display: grid;
+		gap: 0.65rem;
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.service-card li {
+		position: relative;
+		padding-left: 1.2rem;
+		color: #35435a;
+		font-size: 0.88rem;
+		line-height: 1.55;
+	}
+
+	.service-card li::before {
+		position: absolute;
+		top: 0.55em;
+		left: 0;
+		width: 0.42rem;
+		height: 0.42rem;
+		border-radius: 50%;
+		background: #4b83be;
+		content: '';
+	}
+
+	.additional-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.additional-card {
+		background: #f5f8fc;
+	}
+
+	.additional-card .eyebrow {
+		margin-bottom: 1rem;
+	}
+
+	.coming-soon {
+		border-style: dashed;
+	}
+
+	.service-cta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-top: 2rem;
+		padding: clamp(1.5rem, 4vw, 2.5rem);
+		border-radius: 0.7rem;
+		background: var(--color-blue-dark);
+		color: #fff;
+	}
+
+	.service-cta h2 {
+		margin-bottom: 0.5rem;
+		color: #fff;
+	}
+
+	.service-cta p {
+		margin-bottom: 0;
+		color: #d3deec;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 850px) {
+		.service-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.service-card {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			column-gap: 1rem;
+		}
+
+		.service-number {
+			grid-row: span 3;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.additional-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.service-cta {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+</style>
