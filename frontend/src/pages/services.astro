@@ -9,6 +9,7 @@ const services = [
 	{
 		number: '01',
 		title: 'Architectural design',
+		icon: 'architecture',
 		intro: 'Residential and commercial design from early layouts to detailed presentations.',
 		image: elevationServiceImage,
 		imageAlt: 'Modern residential building 3D elevation design',
@@ -22,6 +23,7 @@ const services = [
 	{
 		number: '02',
 		title: 'Land and engineering survey',
+		icon: 'survey',
 		intro:
 			'Precise site information and setting-out support for residential, commercial, and infrastructure projects.',
 		image: surveyingServiceImage,
@@ -41,6 +43,7 @@ const services = [
 	{
 		number: '03',
 		title: 'Structural engineering',
+		icon: 'structure',
 		intro: 'Engineering design services for residential and commercial buildings.',
 		image: structuralServiceImage,
 		imageAlt: 'Structural engineering model of a multi-storey building',
@@ -82,7 +85,40 @@ const services = [
 					</div>
 					<div class="service-card-content">
 						<span class="service-number">{service.number}</span>
-						<h2>{service.title}</h2>
+						<div class="service-card-heading">
+							<svg
+								class="service-card-icon"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+								focusable="false"
+							>
+								{service.icon === 'architecture' && (
+									<>
+										<path d="m3 10 9-7 9 7" />
+										<path d="M5 9v12h14V9M9 21v-7h6v7" />
+									</>
+								)}
+								{service.icon === 'survey' && (
+									<>
+										<circle cx="12" cy="12" r="8" />
+										<circle cx="12" cy="12" r="3" />
+										<path d="M12 2v2m0 16v2M2 12h2m16 0h2m-10 0 5-5" />
+									</>
+								)}
+								{service.icon === 'structure' && (
+									<>
+										<path d="M4 21V3h10v18M14 8h6v13M2 21h20" />
+										<path d="M7 7h3m-3 4h3m-3 4h3m6-4h2m-2 4h2" />
+									</>
+								)}
+							</svg>
+							<h2>{service.title}</h2>
+						</div>
 						<p>{service.intro}</p>
 						<ul>
 							{service.items.map((item) => <li>{item}</li>)}
@@ -194,6 +230,24 @@ const services = [
 		color: var(--color-blue);
 		font-size: 0.73rem;
 		font-weight: 800;
+	}
+
+	.service-card-heading {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.service-card-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+		flex: 0 0 auto;
+		color: var(--color-blue);
+	}
+
+	.service-card-heading h2 {
+		margin: 0;
 	}
 
 	h2 {
