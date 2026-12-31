@@ -91,9 +91,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <style>
 	.contact-intro {
 		padding-block: clamp(2.25rem, 4vw, 3.5rem);
-		background:
-			radial-gradient(ellipse at 86% 20%, rgb(91 143 205 / 13%), transparent 34rem),
-			linear-gradient(125deg, #f8fafd 8%, #edf3fa 100%);
+		background: var(--surface-hero);
 	}
 
 	.contact-intro h1 {
@@ -126,7 +124,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		padding: clamp(1.35rem, 3vw, 2rem);
 		border: 1px solid var(--color-border);
 		border-radius: 0.65rem;
-		background: #fff;
+		background: var(--color-surface);
 		box-shadow: 0 0.75rem 2rem rgb(20 38 74 / 4%);
 	}
 
@@ -183,43 +181,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		margin-top: 0.1rem;
 	}
 
-	.button {
-		display: inline-flex;
-		min-height: 3rem;
-		align-items: center;
-		justify-content: center;
-		gap: 0.7rem;
-		padding: 0.8rem 1.1rem;
-		border: 1px solid transparent;
-		border-radius: 0.38rem;
-		font-size: 0.87rem;
-		font-weight: 750;
-		text-decoration: none;
-	}
-
-	.button-primary {
-		background: var(--color-blue-dark);
-		color: #fff;
-	}
-
-	.button:hover {
-		background: var(--color-blue);
-	}
-
-	.button-secondary {
-		border-color: var(--color-border);
-		background: #fff;
-		color: var(--color-blue-dark);
-	}
-
-	.button-secondary:hover {
-		background: #f3f7fc;
-	}
-
-	.button svg {
-		flex: 0 0 auto;
-	}
-
 	.contact-location {
 		display: grid;
 		grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.3fr);
@@ -242,7 +203,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		overflow: hidden;
 		min-height: 22rem;
 		border-radius: 0.45rem;
-		background: #e8eef5;
+		background: var(--color-surface-cool);
 	}
 
 	.map-frame iframe {

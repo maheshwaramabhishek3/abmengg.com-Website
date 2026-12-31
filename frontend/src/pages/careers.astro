@@ -53,9 +53,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <style>
 	.careers-intro {
 		padding-block: clamp(2.25rem, 4vw, 3.5rem);
-		background:
-			radial-gradient(ellipse at 86% 20%, rgb(91 143 205 / 13%), transparent 34rem),
-			linear-gradient(125deg, #f8fafd 8%, #edf3fa 100%);
+		background: var(--surface-hero);
 	}
 
 	.careers-intro h1 {
@@ -86,7 +84,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		padding: clamp(1.4rem, 4vw, 3rem);
 		border: 1px solid var(--color-border);
 		border-radius: 0.7rem;
-		background: #fff;
+		background: var(--color-surface);
 		box-shadow: 0 1rem 3rem rgb(20 38 74 / 5%);
 	}
 
@@ -112,24 +110,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		line-height: 1.65;
 	}
 
-	.button {
-		display: inline-flex;
-		min-height: 3rem;
-		align-items: center;
-		gap: 0.7rem;
-		padding: 0.8rem 1.1rem;
-		border-radius: 0.38rem;
-		background: var(--color-blue-dark);
-		color: #fff;
-		font-size: 0.9rem;
-		font-weight: 750;
-		text-decoration: none;
-	}
-
-	.button:hover {
-		background: var(--color-blue);
-	}
-
 	.contact-card {
 		display: flex;
 		flex-direction: column;
@@ -138,7 +118,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		align-self: start;
 		padding: 1.4rem;
 		border-radius: 0.55rem;
-		background: #f1f5fa;
+		background: var(--color-surface-soft);
 	}
 
 	.contact-card h3 {

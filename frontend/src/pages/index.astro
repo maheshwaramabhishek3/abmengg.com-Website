@@ -112,7 +112,7 @@ const services = [
 							<span class="service-number">{service.number}</span>
 							<h3>{service.title}</h3>
 							<p>{service.description}</p>
-							<a class="button button-secondary service-card-cta" href="/contact/">
+							<a class="button button-primary service-card-cta" href="/contact/">
 								Discuss this service
 							</a>
 						</div>
@@ -431,9 +431,7 @@ const services = [
 	.hero {
 		position: relative;
 		overflow: hidden;
-		background:
-			radial-gradient(ellipse at 86% 20%, rgb(91 143 205 / 13%), transparent 34rem),
-			linear-gradient(125deg, #f8fafd 8%, #edf3fa 100%);
+		background: var(--surface-hero);
 	}
 
 	.hero::after {
@@ -528,45 +526,6 @@ const services = [
 		gap: 0.8rem;
 	}
 
-	.button {
-		display: inline-flex;
-		min-height: 3.1rem;
-		align-items: center;
-		justify-content: center;
-		gap: 0.8rem;
-		padding: 0.85rem 1.15rem;
-		border: 1px solid transparent;
-		border-radius: 0.38rem;
-		font-size: 0.9rem;
-		font-weight: 750;
-		text-decoration: none;
-		transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
-	}
-
-	.button:hover {
-		transform: translateY(-1px);
-	}
-
-	.button-primary {
-		background: var(--color-blue-dark);
-		color: #fff;
-	}
-
-	.button-primary:hover {
-		background: var(--color-blue);
-	}
-
-	.button-secondary {
-		border-color: #b7c8dc;
-		background: rgb(255 255 255 / 65%);
-		color: var(--color-blue-dark);
-	}
-
-	.button-secondary:hover {
-		border-color: var(--color-blue);
-		background: #fff;
-	}
-
 	.hero-note {
 		margin: 1.5rem 0 0;
 		color: #67758b;
@@ -591,7 +550,7 @@ const services = [
 		place-items: center;
 		border: 1px solid rgb(255 255 255 / 90%);
 		border-radius: 1rem;
-		background: #dce8f5;
+		background: var(--color-surface-cool);
 		box-shadow:
 			0 2rem 5rem rgb(20 38 74 / 12%),
 			0 0 0 0.55rem rgb(255 255 255 / 48%);
@@ -657,14 +616,14 @@ const services = [
 		overflow: hidden;
 		border: 1px solid var(--color-border);
 		border-radius: 0.6rem;
-		background: #fff;
+		background: var(--color-surface);
 		box-shadow: 0 0.75rem 2rem rgb(20 38 74 / 4%);
 	}
 
 	.service-card-media {
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
-		background: #e7edf5;
+		background: var(--color-surface-cool);
 	}
 
 	.service-card-image {
@@ -689,7 +648,7 @@ const services = [
 		place-items: center;
 		margin-bottom: 1.25rem;
 		border-radius: 50%;
-		background: #edf4fc;
+		background: var(--color-surface-cool);
 		color: var(--color-blue);
 		font-size: 0.73rem;
 		font-weight: 800;
@@ -774,8 +733,8 @@ const services = [
 		border: 1px solid var(--color-border);
 		border-radius: 0.8rem;
 		background:
-			radial-gradient(ellipse at 92% 10%, rgb(91 143 205 / 11%), transparent 26rem),
-			#f3f7fc;
+			radial-gradient(ellipse at 92% 10%, rgb(168 107 67 / 10%), transparent 26rem),
+			var(--color-surface-soft);
 	}
 
 	.gallery-preview-copy {
@@ -813,7 +772,7 @@ const services = [
 		overflow: hidden;
 		border: 1px solid rgb(255 255 255 / 90%);
 		border-radius: 0.6rem;
-		background: #dce8f5;
+		background: var(--color-surface-cool);
 		box-shadow: 0 1.25rem 3rem rgb(20 38 74 / 12%);
 	}
 
@@ -907,9 +866,9 @@ const services = [
 		align-items: center;
 		justify-content: center;
 		padding: 0.5rem 0.7rem;
-		border: 1px solid #c8d6e5;
-		border-radius: 0.35rem;
-		background: #fff;
+		border: 1px solid var(--color-action-border);
+		border-radius: 0.4rem;
+		background: var(--color-surface-cool);
 		color: var(--color-blue-dark);
 		cursor: pointer;
 		font: inherit;
@@ -919,7 +878,7 @@ const services = [
 
 	.gallery-preview-actions button:hover {
 		border-color: var(--color-blue);
-		background: #edf4fc;
+		background: var(--color-warm-soft);
 	}
 
 	.contact-panel {
@@ -930,7 +889,7 @@ const services = [
 		padding: clamp(1.5rem, 4vw, 3rem);
 		border: 1px solid var(--color-border);
 		border-radius: 0.7rem;
-		background: #fff;
+		background: var(--color-surface);
 		box-shadow: 0 1rem 3rem rgb(20 38 74 / 5%);
 	}
 

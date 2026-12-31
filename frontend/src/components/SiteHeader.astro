@@ -50,7 +50,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 		</a>
 
 		<details class="mobile-nav">
-			<summary aria-label="Open navigation menu">Menu</summary>
+			<summary class="button button-primary" aria-label="Open navigation menu">Menu</summary>
 			<nav aria-label="Mobile navigation">
 				{links.map((link) => (
 					<a

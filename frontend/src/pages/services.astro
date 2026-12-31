@@ -116,7 +116,7 @@ const services = [
 				<h2>Have a project to discuss?</h2>
 				<p>Tell us about your project, and we’ll help you find the right services.</p>
 			</div>
-			<a class="button button-primary" href="/contact/">Contact our team <span aria-hidden="true">→</span></a>
+			<a class="button button-light" href="/contact/">Contact our team <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
 </SiteLayout>
@@ -124,9 +124,7 @@ const services = [
 <style>
 	.page-intro {
 		padding-block: clamp(2.25rem, 4vw, 3.5rem);
-		background:
-			radial-gradient(ellipse at 86% 20%, rgb(91 143 205 / 13%), transparent 34rem),
-			linear-gradient(125deg, #f8fafd 8%, #edf3fa 100%);
+		background: var(--surface-hero);
 	}
 
 	.page-intro h1 {
@@ -174,7 +172,7 @@ const services = [
 	.service-card-media {
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
-		background: #e7edf5;
+		background: var(--color-surface-cool);
 	}
 
 	.service-card-image {
@@ -203,7 +201,7 @@ const services = [
 		place-items: center;
 		margin-bottom: 1.6rem;
 		border-radius: 50%;
-		background: #edf4fc;
+		background: var(--color-surface-cool);
 		color: var(--color-blue);
 		font-size: 0.73rem;
 		font-weight: 800;
@@ -257,7 +255,7 @@ const services = [
 	}
 
 	.additional-card {
-		background: #f5f8fc;
+		background: var(--color-surface-soft);
 	}
 
 	.additional-card .eyebrow {
@@ -289,27 +287,6 @@ const services = [
 		margin-bottom: 0;
 		color: #d3deec;
 		line-height: 1.6;
-	}
-
-	.service-cta .button {
-		display: inline-flex;
-		min-height: 3rem;
-		align-items: center;
-		justify-content: center;
-		gap: 0.55rem;
-		padding: 0.85rem 1.15rem;
-		border-radius: 0.38rem;
-		background: #fff;
-		color: var(--color-blue-dark);
-		font-size: 0.9rem;
-		font-weight: 750;
-		text-decoration: none;
-		transition: background-color 160ms ease, transform 160ms ease;
-	}
-
-	.service-cta .button:hover {
-		transform: translateY(-1px);
-		background: #eaf0f7;
 	}
 
 	@media (max-width: 850px) {
