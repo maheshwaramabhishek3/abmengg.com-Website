@@ -42,9 +42,18 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			</div>
 			<aside class="contact-card">
 				<h3>Contact the team</h3>
-				<a href="mailto:vishwakarmaabmgroups@gmail.com">vishwakarmaabmgroups@gmail.com</a>
-				<a href="tel:+918074395383">+91 80743 95383</a>
-				<a href="tel:+918121333023">+91 81213 33023</a>
+				<a class="button button-email" href="mailto:vishwakarmaabmgroups@gmail.com">
+					<ContactIcon kind="email" />
+					<span>vishwakarmaabmgroups@gmail.com</span>
+				</a>
+				<a class="button button-phone" href="tel:+918074395383">
+					<ContactIcon kind="phone" />
+					<span>+91 80743 95383</span>
+				</a>
+				<a class="button button-phone" href="tel:+918121333023">
+					<ContactIcon kind="phone" />
+					<span>+91 81213 33023</span>
+				</a>
 			</aside>
 		</div>
 	</section>
@@ -127,14 +136,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 		font-size: 1.05rem;
 	}
 
-	.contact-card a {
-		color: var(--color-blue);
-		font-size: 0.87rem;
-		font-weight: 650;
-		line-height: 1.5;
+	.contact-card .button {
+		width: 100%;
+		justify-content: flex-start;
 		overflow-wrap: anywhere;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.2em;
+		text-align: left;
+	}
+
+	.contact-card .button > span {
+		min-width: 0;
 	}
 
 	@media (max-width: 700px) {
