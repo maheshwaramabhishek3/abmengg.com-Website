@@ -222,7 +222,7 @@ summary {
 }
 
 .site-header .brand-name > .brand-caption {
-	color: #f3c969;
+	color: #6bff6b;
 	font-size: 0.62rem;
 	font-weight: 500;
 	letter-spacing: 0;
@@ -248,8 +248,8 @@ summary {
 
 .brand-logo {
 	display: block;
-	width: 3rem;
-	height: 3rem;
+	width: 4rem;
+	height: 4rem;
 	flex: 0 0 auto;
 	object-fit: contain;
 }
@@ -971,7 +971,16 @@ main#main-content > :last-child {
 
 	.header-inner {
 		min-height: 4.65rem;
-		gap: 0.75rem;
+		gap: 0.45rem;
+	}
+
+	.site-header .brand {
+		gap: 0.45rem;
+	}
+
+	.site-header .brand-logo {
+		width: 3.5rem;
+		height: 3.5rem;
 	}
 
 	.desktop-nav,
