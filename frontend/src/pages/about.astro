@@ -1,0 +1,427 @@
+---
+import { Image } from 'astro:assets';
+import founderPortrait from '../assets/abhishek-founder.jpg';
+import ContactIcon from '../components/ContactIcon.astro';
+import LinkedInIcon from '../components/LinkedInIcon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const basePath = import.meta.env.BASE_URL;
+
+const reasons = [
+	{
+		title: 'Experience & expertise',
+		description: 'A team working across architectural design, structural engineering, and surveying.',
+	},
+	{
+		title: 'Quality assurance',
+		description: 'Attention to detail and quality checks throughout each engagement.',
+	},
+	{
+		title: 'Innovation',
+		description: 'Technology and practical tools applied to design and site work.',
+	},
+	{
+		title: 'Client focus',
+		description: 'Solutions shaped around project requirements and clear communication.',
+	},
+];
+---
+
+<SiteLayout
+	title="About | Vishwakarma ABM Engineering Group"
+	description="Learn about Vishwakarma ABM Engineering Group, its founder, mission, and approach to architectural, structural, and surveying work."
+>
+	<link
+		slot="head"
+		rel="preconnect"
+		href="https://fonts.googleapis.com"
+	/>
+	<link
+		slot="head"
+		rel="preconnect"
+		href="https://fonts.gstatic.com"
+		crossorigin
+	/>
+	<link
+		slot="head"
+		rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Dancing+Script:wght@600;700&display=swap"
+	/>
+	<section class="page-intro about-intro">
+		<div class="container">
+			<p class="eyebrow"><span></span> About the group</p>
+			<h1>Practical engineering, grounded in experience.</h1>
+			<p>
+				Vishwakarma ABM Engineering Group brings architectural design, structural
+				engineering, and land surveying together for clients and projects.
+			</p>
+		</div>
+	</section>
+
+	<section class="container about-content">
+		<div class="founder-card">
+			<div class="founder-image">
+				<Image
+					src={founderPortrait}
+					alt="Abhishek Maheshwaram, founder of Vishwakarma ABM Engineering Group"
+					width={520}
+					format="webp"
+					quality={82}
+				/>
+			</div>
+			<div class="founder-copy">
+				<p class="eyebrow"><span></span> Founder’s note</p>
+				<h2>Abhishek Maheshwaram</h2>
+				<p>
+					I am a structural engineering graduate with hands-on experience in civil
+					design, land surveying, and legal compliance. Vishwakarma ABM Engineering
+					Group grew from a passion for combining technical precision with practical,
+					on-the-ground solutions.
+				</p>
+				<p>
+					My goal is to provide reliable, transparent, and technology-driven services
+					that meet the real needs of clients.
+				</p>
+				<div class="founder-connect">
+					<h3 id="founder-connect-title">Connect with me</h3>
+					<nav class="founder-social-links" aria-labelledby="founder-connect-title">
+						<a
+							class="founder-social-link founder-social-link-linkedin"
+							href="https://in.linkedin.com/in/abhishek-maheshwaram-1b8a31121"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Abhishek on LinkedIn (opens in a new tab)"
+						>
+							<LinkedInIcon />
+						</a>
+						<a
+							class="founder-social-link founder-social-link-instagram"
+							href="https://www.instagram.com/abhishek_maheshwaram/profilecard/?igsh=MXBhOG4wdm41N2p6NA=="
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Abhishek on Instagram (opens in a new tab)"
+						>
+							<ContactIcon kind="instagram" />
+						</a>
+						<a
+							class="founder-social-link founder-social-link-email"
+							href="mailto:maheshwaram.abhishek3@gmail.com"
+							aria-label="Email Abhishek"
+						>
+							<ContactIcon kind="email" />
+						</a>
+						<a
+							class="founder-social-link founder-social-link-whatsapp"
+							href="https://wa.me/qr/CNO2ROTFGXEPM1"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Abhishek on WhatsApp (opens in a new tab)"
+						>
+							<ContactIcon kind="whatsapp" />
+						</a>
+					</nav>
+				</div>
+			</div>
+		</div>
+
+		<div class="story-grid">
+			<article class="story-card">
+				<p class="eyebrow"><span></span> Since 2021</p>
+				<h2>Our story</h2>
+				<p>
+					The group began in 2021, driven by a passion for turning ideas into reality.
+					From residential and commercial work to 3D design, our practice has grown
+					through innovation and dedication.
+				</p>
+				<p>
+					Our work now spans architectural design, structural engineering, and land
+					surveying, with more than 250 projects completed.
+				</p>
+			</article>
+			<article class="story-card mission-card">
+				<p class="eyebrow"><span></span> Our mission</p>
+				<h2>Build with care and precision.</h2>
+				<p>
+					Deliver innovative, sustainable, and high-quality engineering and
+					construction solutions using advanced technology and a skilled team, while
+					exceeding client expectations.
+				</p>
+			</article>
+			<article class="story-card vision-card">
+				<p class="eyebrow"><span></span> Our vision</p>
+				<h2>Keep raising the standard.</h2>
+				<p>
+					Be known for integrity, innovation, and excellence, and help shape the
+					future of construction through continual improvement and outstanding work.
+				</p>
+			</article>
+		</div>
+
+		<section class="reasons">
+			<div class="section-heading">
+				<p class="eyebrow"><span></span> Why choose us</p>
+				<h2>One team for design, engineering, and site insight.</h2>
+			</div>
+			<div class="reason-grid">
+				{reasons.map((reason) => (
+					<article>
+						<h3>{reason.title}</h3>
+						<p>{reason.description}</p>
+					</article>
+				))}
+			</div>
+			<a class="button button-primary reasons-milestones-link" href={`${basePath}milestones/`}>
+				View our milestones
+			</a>
+		</section>
+	</section>
+</SiteLayout>
+
+<style>
+	.about-intro h1 {
+		max-width: 32ch;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		letter-spacing: -0.065em;
+		line-height: 1.02;
+	}
+
+	.about-intro .container > p:not(.eyebrow) {
+		max-width: 44rem;
+		color: var(--color-muted);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	.about-content {
+		padding-block: 0 clamp(3rem, 6vw, 5rem);
+	}
+
+	.founder-card {
+		display: grid;
+		grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 1.25fr);
+		align-items: center;
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		padding: clamp(1.25rem, 4vw, 3rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+		background: var(--color-surface);
+		box-shadow: 0 1rem 3rem rgb(20 38 74 / 5%);
+	}
+
+	.founder-image {
+		overflow: hidden;
+		border-radius: 0.55rem;
+		background: var(--color-surface-cool);
+	}
+
+	.founder-image img {
+		display: block;
+		width: 100%;
+		max-height: 34rem;
+		object-fit: cover;
+		object-position: center top;
+	}
+
+	.story-card h2,
+	.section-heading h2 {
+		margin-bottom: 0.85rem;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.65rem, 3vw, 2.35rem);
+		letter-spacing: -0.05em;
+		line-height: 1.12;
+	}
+
+	.founder-copy h2 {
+		margin-bottom: 0.85rem;
+		color: var(--color-blue-dark);
+		font-family: "Dancing Script", cursive;
+		font-size: clamp(2rem, 3.5vw, 2.75rem);
+		font-weight: 600;
+		line-height: 1.2;
+	}
+
+	.founder-copy > p:not(.eyebrow),
+	.story-card p:not(.eyebrow),
+	.section-heading > p:last-child {
+		color: var(--color-muted);
+		font-size: 0.96rem;
+		line-height: 1.8;
+	}
+
+	.founder-copy > p:not(.eyebrow) {
+		font-family: "Caveat", cursive;
+		font-size: 1.3rem;
+		line-height: 1.45;
+	}
+
+	.founder-connect {
+		margin-top: 1.25rem;
+	}
+
+	.founder-connect h3 {
+		margin-bottom: 0.65rem;
+		color: var(--color-blue-dark);
+		font-size: 0.95rem;
+	}
+
+	.founder-social-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+
+	.founder-social-link {
+		display: inline-flex;
+		width: 2.75rem;
+		height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		color: #fff;
+		transition: background-color 160ms ease, transform 160ms ease;
+	}
+
+	.founder-social-link:hover {
+		transform: translateY(-1px);
+	}
+
+	.founder-social-link:focus-visible {
+		outline: 3px solid var(--color-blue-dark);
+		outline-offset: 3px;
+	}
+
+	.founder-social-link svg {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	.founder-social-link-linkedin {
+		background: var(--color-linkedin);
+	}
+
+	.founder-social-link-linkedin:hover {
+		background: var(--color-linkedin-hover);
+	}
+
+	.founder-social-link-instagram {
+		background: #c13584;
+	}
+
+	.founder-social-link-instagram:hover {
+		background: #a82d72;
+	}
+
+	.founder-social-link-email {
+		background: var(--color-email);
+	}
+
+	.founder-social-link-email:hover {
+		background: var(--color-email-hover);
+	}
+
+	.founder-social-link-whatsapp {
+		background: var(--color-whatsapp);
+	}
+
+	.founder-social-link-whatsapp:hover {
+		background: var(--color-whatsapp-hover);
+	}
+
+	.story-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.story-card {
+		padding: clamp(1.35rem, 3vw, 2rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.6rem;
+		background: var(--color-surface-soft);
+	}
+
+	.story-card:first-child {
+		grid-row: span 2;
+		background: var(--color-surface-cool);
+	}
+
+	.story-card .eyebrow {
+		margin-bottom: 1rem;
+	}
+
+	.story-card p:last-child {
+		margin-bottom: 0;
+	}
+
+	.reasons {
+		margin-block: 1rem 0;
+		padding: clamp(1.25rem, 2.5vw, 1.75rem);
+		border-radius: 0.75rem;
+		background: var(--color-surface-cool);
+		scroll-margin-top: 6rem;
+	}
+
+	.reasons-milestones-link {
+		margin-top: 1rem;
+	}
+
+	.section-heading {
+		max-width: 43rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.section-heading .eyebrow {
+		margin-bottom: 1rem;
+	}
+
+	.reason-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.8rem;
+	}
+
+	.reason-grid article {
+		padding: 1.3rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.55rem;
+		background: var(--color-surface);
+	}
+
+	.reason-grid h3 {
+		margin-bottom: 0.6rem;
+		color: var(--color-blue-dark);
+		font-size: 1rem;
+	}
+
+	.reason-grid p {
+		margin-bottom: 0;
+		color: var(--color-muted);
+		font-size: 0.88rem;
+		line-height: 1.65;
+	}
+
+	@media (max-width: 850px) {
+		.reason-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 620px) {
+		.founder-card,
+		.story-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.founder-image {
+			max-width: 22rem;
+			justify-self: center;
+		}
+
+		.story-card:first-child {
+			grid-row: auto;
+		}
+
+	}
+</style>

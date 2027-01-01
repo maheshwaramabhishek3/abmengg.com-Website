@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/new-logo-2025.png';
+import NavigationIcon from './NavigationIcon.astro';
+
+const basePath = import.meta.env.BASE_URL;
+const links = [
+	{ label: 'Home', path: '/', icon: 'home' },
+	{ label: 'Services', path: '/services/', icon: 'services' },
+	{ label: 'About', path: '/about/', icon: 'about' },
+	{ label: 'Milestones', path: '/milestones/', icon: 'milestones' },
+	{ label: 'Updates', path: '/updates/', icon: 'updates' },
+	{ label: 'Gallery', path: '/gallery/', icon: 'gallery' },
+	{ label: 'Careers', path: '/careers/', icon: 'careers' },
+	{ label: 'Contact', path: '/contact/', icon: 'contact' },
+] as const;
+
+const currentPath = (Astro.url.pathname.startsWith(basePath)
+	? `/${Astro.url.pathname.slice(basePath.length)}`
+	: Astro.url.pathname
+).replace(/\/+$/, '') || '/';
+const siteBaseUrl = new URL(basePath, Astro.site);
+const routePath = currentPath === '/' ? '' : `${currentPath.replace(/^\/+/, '')}/`;
+const currentPageUrl = new URL(routePath, siteBaseUrl).href;
+const languages = [
+	{ label: 'English', nativeLabel: 'English', code: 'en' },
+	{ label: 'Telugu', nativeLabel: 'తెలుగు', code: 'te' },
+	{ label: 'Hindi', nativeLabel: 'हिन्दी', code: 'hi' },
+] as const;
+---
+
+<header class="site-header">
+	<div class="language-bar">
+		<div class="container language-inner" role="group" aria-label="Translate this page with Google Translate">
+			<span class="language-label">Choose language:</span>
+			{languages.map((language) => {
+				const translateUrl = new URL('https://translate.google.com/translate');
+				translateUrl.searchParams.set('hl', language.code);
+				translateUrl.searchParams.set('sl', 'auto');
+				translateUrl.searchParams.set('tl', language.code);
+				translateUrl.searchParams.set('u', currentPageUrl);
+
+				return (
+					<a
+						class="language-option"
+						href={translateUrl.href}
+						lang={language.code}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`Open ${language.label} translation in Google Translate (opens in a new tab)`}
+					>
+						{language.nativeLabel}
+					</a>
+				);
+			})}
+		</div>
+	</div>
+	<div class="container header-inner">
+		<a class="brand" href={basePath} aria-label="Vishwakarma ABM Engineering Group home">
+			<span class="brand-lockup">
+				<span class="brand-logo-frame">
+					<Image
+						class="brand-logo"
+						src={logo}
+						alt=""
+						width={128}
+						height={128}
+						format="webp"
+						quality={82}
+					/>
+				</span>
+				<span class="brand-details">
+					<span class="brand-name">
+						<strong>Vishwakarma ABM</strong>
+						<span>Engineering Group</span>
+					</span>
+					<span class="brand-caption">Building the Future, Restoring the past</span>
+				</span>
+			</span>
+		</a>
+
+		<nav class="desktop-nav" aria-label="Main navigation">
+			{links.map((link) => (
+				<a
+					href={`${basePath}${link.path.replace(/^\/+/, '')}`}
+					aria-current={currentPath === (link.path.replace(/\/+$/, '') || '/') ? 'page' : undefined}
+				>
+					{link.label}
+				</a>
+			))}
+		</nav>
+
+		<a class="header-cta" href={`${basePath}contact/`}>
+			Get in touch
+		</a>
+
+		<div class="mobile-header-actions">
+			<a
+				class="mobile-updates-link"
+				href={`${basePath}updates/`}
+				aria-label="Updates"
+				aria-current={currentPath === '/updates' ? 'page' : undefined}
+			>
+				<NavigationIcon kind="updates" />
+				<span class="mobile-updates-dot" aria-hidden="true"></span>
+			</a>
+			<button
+				class="button button-primary mobile-nav-toggle"
+				type="button"
+				aria-label="Open navigation menu"
+				aria-controls="mobile-nav-dialog"
+				aria-haspopup="dialog"
+				aria-expanded="false"
+			>
+				<svg
+					viewBox="0 0 24 24"
+					width="20"
+					height="20"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path d="M3 6h18M3 12h18M3 18h18" />
+				</svg>
+			</button>
+		</div>
+
+		<dialog class="mobile-nav-dialog" id="mobile-nav-dialog" aria-labelledby="mobile-nav-title">
+			<div class="mobile-nav-panel">
+				<div class="mobile-nav-panel-header">
+					<h2 id="mobile-nav-title">Navigation</h2>
+					<button class="mobile-nav-close" type="button" aria-label="Close navigation menu">
+						<svg
+							viewBox="0 0 24 24"
+							width="20"
+							height="20"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path d="m6 6 12 12M18 6 6 18" />
+						</svg>
+					</button>
+				</div>
+				<nav class="mobile-nav-links" aria-label="Mobile navigation">
+					{links.map((link) => (
+						<a
+							href={`${basePath}${link.path.replace(/^\/+/, '')}`}
+							aria-current={currentPath === (link.path.replace(/\/+$/, '') || '/') ? 'page' : undefined}
+						>
+							<NavigationIcon kind={link.icon} />
+							<span>{link.label}</span>
+						</a>
+					))}
+				</nav>
+			</div>
+		</dialog>
+	</div>
+</header>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('#mobile-nav-dialog');
+	const openButton = document.querySelector<HTMLButtonElement>('.mobile-nav-toggle');
+	const closeButton = dialog?.querySelector<HTMLButtonElement>('.mobile-nav-close');
+
+	if (!(dialog instanceof HTMLDialogElement) || !(openButton instanceof HTMLButtonElement) || !(closeButton instanceof HTMLButtonElement)) {
+		throw new Error('Mobile navigation controls are missing.');
+	}
+
+	openButton.addEventListener('click', () => {
+		dialog.showModal();
+		openButton.setAttribute('aria-expanded', 'true');
+	});
+
+	closeButton.addEventListener('click', () => dialog.close());
+	dialog.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') dialog.close();
+	});
+	dialog.addEventListener('click', (event) => {
+		if (event.target === dialog) dialog.close();
+	});
+	dialog.querySelectorAll<HTMLAnchorElement>('.mobile-nav-links a').forEach((link) => {
+		link.addEventListener('click', () => dialog.close());
+	});
+	dialog.addEventListener('close', () => {
+		openButton.setAttribute('aria-expanded', 'false');
+		openButton.focus();
+	});
+</script>

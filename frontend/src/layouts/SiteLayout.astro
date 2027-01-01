@@ -1,0 +1,227 @@
+---
+import '../styles/global.css';
+import logo from '../assets/new-logo-2025.png';
+import ContactIcon from '../components/ContactIcon.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const basePath = import.meta.env.BASE_URL;
+const baseUrl = new URL(basePath, Astro.site);
+const canonicalPath = Astro.url.pathname.startsWith(basePath)
+	? Astro.url.pathname.slice(basePath.length)
+	: Astro.url.pathname.replace(/^\/+/, '');
+const canonicalUrl = new URL(canonicalPath, baseUrl);
+const socialImageUrl = new URL('social-card.jpg', baseUrl);
+const logoPath = logo.src.startsWith(basePath)
+	? logo.src.slice(basePath.length)
+	: logo.src.replace(/^\/+/, '');
+const logoUrl = new URL(logoPath, baseUrl);
+const businessSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	'@id': new URL('#business', baseUrl).href,
+	name: 'Vishwakarma ABM Engineering Group',
+	url: baseUrl.href,
+	logo: logoUrl.href,
+	image: socialImageUrl.href,
+	telephone: '+91 80743 95383',
+	email: 'vishwakarmaabmgroups@gmail.com',
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: 'Sahabhavana Township, Anand Nagar, Nagole',
+		addressLocality: 'Hyderabad',
+		addressRegion: 'Telangana',
+		postalCode: '500068',
+		addressCountry: 'IN',
+	},
+	areaServed: [
+		{ '@type': 'City', name: 'Hyderabad' },
+		{ '@type': 'AdministrativeArea', name: 'Telangana' },
+	],
+	knowsAbout: ['Architectural design', 'Structural engineering', 'Land surveying'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#14264a" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{import.meta.env.PUBLIC_NOINDEX === 'true' && (
+			<meta name="robots" content="noindex, nofollow" />
+		)}
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="icon" type="image/x-icon" href={`${basePath}favicon.ico?v=wa0004`} sizes="16x16 32x32 48x48" />
+		<link rel="apple-touch-icon" href={`${basePath}apple-touch-icon.png?v=wa0004`} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Vishwakarma ABM Engineering Group" />
+		<meta property="og:locale" content="en_IN" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={socialImageUrl} />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Vishwakarma ABM Engineering Group engineering and design services in Hyderabad"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImageUrl} />
+		<meta
+			name="twitter:image:alt"
+			content="Vishwakarma ABM Engineering Group engineering and design services in Hyderabad"
+		/>
+		<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main id="main-content">
+			<slot />
+		</main>
+		<SiteFooter />
+		<button
+			class="floating-contact"
+			type="button"
+			aria-label="Open quick contact"
+			aria-controls="quick-contact-dialog"
+			aria-haspopup="dialog"
+			aria-expanded="false"
+		>
+			<svg
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5a7.5 7.5 0 1 1 17-3Z" />
+				<path d="M8 11h8M8 14h5" />
+			</svg>
+			<span>Contact us</span>
+		</button>
+		<dialog class="quick-contact-dialog" id="quick-contact-dialog" aria-labelledby="quick-contact-title">
+			<div class="quick-contact-header">
+				<h2 id="quick-contact-title">Quick Contact</h2>
+				<button class="quick-contact-close" type="button" aria-label="Close quick contact">
+					<svg
+						viewBox="0 0 24 24"
+						width="20"
+						height="20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						aria-hidden="true"
+						focusable="false"
+					>
+						<path d="m6 6 12 12M18 6 6 18" />
+					</svg>
+				</button>
+			</div>
+			<div class="quick-contact-options">
+				<a class="quick-contact-option" href="tel:+918074395383">
+					<span class="quick-contact-icon quick-contact-icon-phone">
+						<ContactIcon kind="phone" />
+					</span>
+					<span class="quick-contact-copy">
+						<strong>Call Us</strong>
+						<small>+91 80743 95383</small>
+					</span>
+				</a>
+				<a class="quick-contact-option" href="https://wa.me/918074395383">
+					<span class="quick-contact-icon quick-contact-icon-whatsapp">
+						<ContactIcon kind="whatsapp" />
+					</span>
+					<span class="quick-contact-copy">
+						<strong>WhatsApp</strong>
+						<small>Chat with us</small>
+					</span>
+				</a>
+				<a
+					class="quick-contact-option"
+					href="https://wa.me/c/918074395383"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span class="quick-contact-icon quick-contact-icon-whatsapp">
+						<ContactIcon kind="whatsapp" />
+					</span>
+					<span class="quick-contact-copy">
+						<strong>View catalogue</strong>
+						<small>Browse our catalogue on WhatsApp</small>
+					</span>
+				</a>
+				<a class="quick-contact-option" href="mailto:vishwakarmaabmgroups@gmail.com">
+					<span class="quick-contact-icon quick-contact-icon-email">
+						<ContactIcon kind="email" />
+					</span>
+					<span class="quick-contact-copy">
+						<strong>Email</strong>
+						<small>Send us a message</small>
+					</span>
+				</a>
+				<a class="quick-contact-all" href={`${basePath}contact/`}>View All Contact Options</a>
+			</div>
+		</dialog>
+		<script>
+	const contactDialog = document.querySelector<HTMLDialogElement>('#quick-contact-dialog');
+	const contactButton = document.querySelector<HTMLButtonElement>('.floating-contact');
+	const closeButton = contactDialog?.querySelector<HTMLButtonElement>('.quick-contact-close');
+
+	if (
+		!(contactDialog instanceof HTMLDialogElement) ||
+		!(contactButton instanceof HTMLButtonElement) ||
+		!(closeButton instanceof HTMLButtonElement)
+	) {
+		throw new Error('Quick contact controls are missing.');
+	}
+
+	contactButton.addEventListener('click', () => {
+		if (contactDialog.open) {
+			contactDialog.close();
+			return;
+		}
+
+		contactDialog.show();
+		contactButton.setAttribute('aria-expanded', 'true');
+		closeButton.focus();
+	});
+
+	closeButton.addEventListener('click', () => contactDialog.close());
+	contactDialog.addEventListener('close', () => {
+		contactButton.setAttribute('aria-expanded', 'false');
+		contactButton.focus();
+	});
+	contactDialog.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+		link.addEventListener('click', () => contactDialog.close());
+	});
+	document.addEventListener('pointerdown', (event) => {
+		if (!contactDialog.open || !(event.target instanceof Node)) return;
+		if (!contactDialog.contains(event.target) && !contactButton.contains(event.target)) {
+			contactDialog.close();
+		}
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && contactDialog.open) contactDialog.close();
+	});
+		</script>
+	</body>
+</html>

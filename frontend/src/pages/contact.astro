@@ -1,0 +1,297 @@
+---
+import LinkedInIcon from '../components/LinkedInIcon.astro';
+import ContactIcon from '../components/ContactIcon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Contact | Vishwakarma ABM Engineering Group"
+	description="Contact Vishwakarma ABM Engineering Group in Hyderabad for architectural, structural, and surveying services."
+>
+	<section class="page-intro contact-intro">
+		<div class="container">
+			<p class="eyebrow"><span></span> Contact</p>
+			<h1>Let’s talk about your project.</h1>
+			<p>
+				Reach out to discuss architectural design, structural engineering, or surveying
+				work with our team.
+			</p>
+		</div>
+	</section>
+
+	<section class="container contact-content">
+		<div class="contact-grid">
+			<article class="contact-card contact-details" aria-labelledby="contact-details-title">
+				<p class="eyebrow"><span></span> Get in touch</p>
+				<h2 id="contact-details-title">Vishwakarma ABM Engineering Group</h2>
+				<div class="contact-methods">
+					<section class="contact-method-row" aria-labelledby="direct-contact-title">
+						<h3 id="direct-contact-title">Phone &amp; email</h3>
+						<div class="contact-actions contact-actions-direct">
+							<a class="button button-phone" href="tel:+918074395383">
+								<ContactIcon kind="phone" />
+								<span>+91 80743 95383</span>
+							</a>
+							<a class="button button-phone" href="tel:+918121333023">
+								<ContactIcon kind="phone" />
+								<span>+91 81213 33023</span>
+							</a>
+							<a class="button button-email" href="mailto:vishwakarmaabmgroups@gmail.com">
+								<ContactIcon kind="email" />
+								<span>vishwakarmaabmgroups@gmail.com</span>
+							</a>
+						</div>
+					</section>
+					<section class="contact-method-row" aria-labelledby="other-contact-title">
+						<h3 id="other-contact-title">WhatsApp &amp; social</h3>
+						<div class="contact-actions contact-actions-other">
+							<a
+								class="button button-whatsapp"
+								href="https://wa.me/c/918074395383"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<ContactIcon kind="whatsapp" />
+								View catalogue on WhatsApp
+							</a>
+							<a class="button button-whatsapp" href="https://wa.me/918074395383">
+								<ContactIcon kind="whatsapp" />
+								Chat with us
+							</a>
+							<a
+								class="button button-instagram"
+								href="https://www.instagram.com/abm_surveyors/#"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="ABM Surveyors on Instagram (opens in a new tab)"
+							>
+								<ContactIcon kind="instagram" />
+								ABM Surveyors
+							</a>
+							<a
+								class="button button-instagram"
+								href="https://www.instagram.com/abm_architects_and_engineers/"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="ABM Architects and Engineers on Instagram (opens in a new tab)"
+							>
+								<ContactIcon kind="instagram" />
+								ABM Architects
+							</a>
+							<a
+								class="button button-instagram"
+								href="https://www.instagram.com/structural_engineering_india/#"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="ABM Education on Instagram (opens in a new tab)"
+							>
+								<ContactIcon kind="instagram" />
+								ABM Education
+							</a>
+							<a
+								class="button button-linkedin"
+								href="https://in.linkedin.com/company/abm-groups"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<LinkedInIcon />
+								ABM Groups on LinkedIn
+							</a>
+							<a
+								class="button button-facebook"
+								href="https://www.facebook.com/vishwakarmaabmgroups/"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="Follow Vishwakarma ABM on Facebook (opens in a new tab)"
+							>
+								<ContactIcon kind="facebook" />
+								Follow us on Facebook
+							</a>
+						</div>
+					</section>
+				</div>
+			</article>
+
+			<section class="contact-card contact-location" aria-labelledby="office-location-title">
+				<div class="contact-location-copy">
+					<p class="eyebrow"><span></span> Visit us</p>
+					<h2 id="office-location-title">Office address</h2>
+					<address class="address-line">
+						<ContactIcon kind="location" />
+						Sahabhavana Township, Anand Nagar,<br />
+						Nagole, Hyderabad, Telangana - 500068
+					</address>
+				</div>
+				<div class="map-frame">
+					<iframe
+						title="Map showing Vishwakarma ABM Engineering Group in Nagole, Hyderabad"
+						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.7150661030684!2d78.57819490697729!3d17.36750748167221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zMTfCsDIyJzAzLjAiTiA3OMKwMzQnNDEuNSJF!5e0!3m2!1sen!2sin!4v1707041171599!5m2!1sen!2sin&title=Vishwakarma%20ABM%20Engineering%20Group&markers=color:red%7Clabel:VABM%7C17.36750748167221,78.57819490697729"
+						loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"
+						allowfullscreen
+					></iframe>
+				</div>
+			</section>
+		</div>
+	</section>
+</SiteLayout>
+
+<style>
+	.contact-intro h1 {
+		max-width: 32ch;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		letter-spacing: -0.065em;
+		line-height: 1.02;
+	}
+
+	.contact-intro > .container > p:last-child {
+		max-width: 43rem;
+		color: var(--color-muted);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	.contact-content {
+		padding-block: 0 clamp(3rem, 6vw, 5rem);
+	}
+
+	.contact-grid {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.contact-card {
+		min-width: 0;
+		padding: clamp(1.35rem, 3vw, 2rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.65rem;
+		background: var(--color-surface);
+		box-shadow: 0 0.75rem 2rem rgb(20 38 74 / 4%);
+	}
+
+	.contact-card h2 {
+		margin-bottom: 1rem;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+		letter-spacing: -0.04em;
+	}
+
+	.address-line {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.55rem;
+		margin: 0;
+		color: var(--color-muted);
+		font-style: normal;
+		line-height: 1.7;
+	}
+
+	.address-line svg {
+		flex: 0 0 auto;
+		margin-top: 0.2rem;
+	}
+
+	.contact-methods {
+		display: grid;
+		gap: 1.25rem;
+		margin-top: 1.5rem;
+	}
+
+	.contact-method-row {
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.contact-method-row h3 {
+		margin: 0;
+		color: var(--color-blue-dark);
+		font-size: 0.86rem;
+	}
+
+	.contact-actions {
+		gap: 0.55rem;
+	}
+
+	.contact-actions-direct {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.contact-actions-other {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.contact-actions a.button {
+		width: fit-content;
+		max-width: 100%;
+		min-height: 2.75rem;
+		justify-content: flex-start;
+		padding: 0.65rem 0.85rem;
+		font-size: 0.82rem;
+		text-align: left;
+	}
+
+	.contact-actions-direct a.button {
+		flex: 0 1 auto;
+	}
+
+	.contact-actions a.button span {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.contact-actions-other .button-whatsapp {
+		font-size: 0.78rem;
+		padding-inline: 0.7rem;
+	}
+
+	.contact-location {
+		display: grid;
+		grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.3fr);
+		align-items: center;
+		gap: clamp(1.25rem, 4vw, 3rem);
+	}
+
+	.contact-location-copy .eyebrow {
+		margin-bottom: 0.75rem;
+	}
+
+	.contact-location h2 {
+		margin-bottom: 0.75rem;
+		color: var(--color-blue-dark);
+		font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+		letter-spacing: -0.04em;
+	}
+
+	.map-frame {
+		overflow: hidden;
+		min-height: 22rem;
+		border-radius: 0.45rem;
+		background: var(--color-surface-cool);
+	}
+
+	.map-frame iframe {
+		display: block;
+		width: 100%;
+		height: clamp(22rem, 34vw, 28rem);
+		border: 0;
+	}
+
+	@media (max-width: 760px) {
+		.contact-location {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.map-frame {
+			min-height: 0;
+		}
+
+		.map-frame iframe {
+			height: 21rem;
+		}
+	}
+</style>
