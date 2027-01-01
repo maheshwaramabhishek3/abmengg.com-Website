@@ -93,17 +93,23 @@ const formatDate = (date: string) =>
 						</h2>
 						<span class="update-card-label">{update.label}</span>
 					</header>
-					<blockquote
-						class="instagram-media update-embed"
-						data-instgrm-permalink={update.permalink}
-						data-instgrm-version="14"
-					>
-						<div>
-							<a href={update.permalink} target="_blank" rel="noopener noreferrer">
-								View this post on Instagram
-							</a>
+					<div class="update-embed-shell">
+						<blockquote
+							class="instagram-media update-embed"
+							data-instgrm-permalink={update.permalink}
+							data-instgrm-version="14"
+						>
+							<div>
+								<a href={update.permalink} target="_blank" rel="noopener noreferrer">
+									View this post on Instagram
+								</a>
+							</div>
+						</blockquote>
+						<div class="update-embed-loading" data-embed-loader aria-hidden="true" hidden>
+							<span class="update-embed-spinner"></span>
+							<span>Loading Instagram post…</span>
 						</div>
-					</blockquote>
+					</div>
 				</article>
 			))}
 		</div>
@@ -151,6 +157,8 @@ const formatDate = (date: string) =>
 	let visibleCount = grid.querySelectorAll('.update-card').length;
 	let isComplete = visibleCount >= sortedUpdates.length;
 	let isLoading = false;
+	let pendingInitialEmbeds = 0;
+	let initialEmbedsLoading = false;
 	let embedScriptPromise: Promise<void> | null = null;
 
 	const formatDate = (date: string) =>
@@ -193,8 +201,70 @@ const formatDate = (date: string) =>
 		fallback.append(link);
 		embed.append(fallback);
 
-		article.append(header, embed);
+		const embedShell = document.createElement('div');
+		embedShell.className = 'update-embed-shell';
+
+		const loader = document.createElement('div');
+		loader.className = 'update-embed-loading';
+		loader.dataset.embedLoader = '';
+		loader.setAttribute('aria-hidden', 'true');
+		loader.hidden = true;
+
+		const loaderSpinner = document.createElement('span');
+		loaderSpinner.className = 'update-embed-spinner';
+		const loaderText = document.createElement('span');
+		loaderText.textContent = 'Loading Instagram post…';
+		loader.append(loaderSpinner, loaderText);
+
+		embedShell.append(embed, loader);
+		article.append(header, embedShell);
 		return article;
+	};
+
+	const observeEmbedLoad = (shell: HTMLElement, isInitial = false) => {
+		const loader = shell.querySelector<HTMLElement>('[data-embed-loader]');
+		if (!loader) throw new Error('Instagram embed loading indicator is missing.');
+
+		if (isInitial) pendingInitialEmbeds += 1;
+		shell.classList.add('is-loading');
+		loader.hidden = false;
+
+		let finished = false;
+		let timeoutId = 0;
+		const observer = new MutationObserver(() => {
+			const iframe = shell.querySelector('iframe');
+			if (!iframe) return;
+
+			observer.disconnect();
+			iframe.addEventListener('load', finish, { once: true });
+		});
+		const finish = () => {
+			if (finished) return;
+			finished = true;
+			observer.disconnect();
+			window.clearTimeout(timeoutId);
+			shell.classList.remove('is-loading');
+			loader.hidden = true;
+			if (isInitial) {
+				pendingInitialEmbeds -= 1;
+				if (pendingInitialEmbeds === 0 && initialEmbedsLoading) {
+					initialEmbedsLoading = false;
+					if (!isLoading) {
+						status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts.`;
+					}
+				}
+			}
+		};
+
+		observer.observe(shell, { childList: true, subtree: true });
+		timeoutId = window.setTimeout(finish, 15_000);
+	};
+
+	const hideEmbedLoaders = (root: ParentNode) => {
+		root.querySelectorAll<HTMLElement>('[data-embed-loader]').forEach((loader) => {
+			loader.hidden = true;
+			loader.closest('.update-embed-shell')?.classList.remove('is-loading');
+		});
 	};
 
 	const loadInstagramEmbeds = async () => {
@@ -247,6 +317,8 @@ const formatDate = (date: string) =>
 
 	const reportEmbedError = (error: unknown) => {
 		console.error('Instagram updates could not be embedded.', error);
+		initialEmbedsLoading = false;
+		hideEmbedLoaders(grid);
 		status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts. Instagram embeds could not load; use the links in each post to view them.`;
 	};
 
@@ -261,7 +333,12 @@ const formatDate = (date: string) =>
 			await new Promise<void>((resolve) => {
 				requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
 			});
-			grid.append(...nextUpdates.map(createUpdateCard));
+			const cards = nextUpdates.map(createUpdateCard);
+			cards.forEach((card) => {
+				const shell = card.querySelector<HTMLElement>('.update-embed-shell');
+				if (shell) observeEmbedLoad(shell);
+			});
+			grid.append(...cards);
 			visibleCount += nextUpdates.length;
 			await loadInstagramEmbeds();
 			status.textContent = `Showing ${visibleCount} of ${sortedUpdates.length} posts.`;
@@ -274,6 +351,12 @@ const formatDate = (date: string) =>
 		}
 	};
 
+	const initialEmbedShells = grid.querySelectorAll<HTMLElement>('.update-embed-shell');
+	if (initialEmbedShells.length > 0) {
+		initialEmbedsLoading = true;
+		status.textContent = 'Loading Instagram posts…';
+		initialEmbedShells.forEach((shell) => observeEmbedLoad(shell, true));
+	}
 	void loadInstagramEmbeds().catch(reportEmbedError);
 
 	let observer: IntersectionObserver;
@@ -364,6 +447,49 @@ const formatDate = (date: string) =>
 		margin: 0 auto !important;
 	}
 
+	:global(.updates-grid .update-embed-shell) {
+		position: relative;
+		min-width: 0;
+	}
+
+	:global(.updates-grid .update-embed-shell.is-loading) {
+		min-height: 20rem;
+	}
+
+	:global(.updates-grid .update-embed-shell.is-loading .update-embed) {
+		visibility: hidden;
+	}
+
+	:global(.updates-grid .update-embed-loading[hidden]) {
+		display: none;
+	}
+
+	:global(.updates-grid .update-embed-shell.is-loading .update-embed-loading) {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-content: center;
+		gap: 0.75rem;
+		min-height: 20rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.6rem;
+		background: var(--color-surface-soft);
+		color: var(--color-muted);
+		font-size: 0.9rem;
+		font-weight: 650;
+		text-align: center;
+	}
+
+	:global(.update-embed-spinner) {
+		width: 1.4rem;
+		height: 1.4rem;
+		margin: 0 auto;
+		border: 3px solid var(--color-border);
+		border-top-color: var(--color-blue);
+		border-radius: 50%;
+		animation: updates-spinner-rotate 0.7s linear infinite;
+	}
+
 	.updates-actions {
 		display: grid;
 		justify-items: center;
@@ -411,7 +537,8 @@ const formatDate = (date: string) =>
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.updates-spinner {
+		.updates-spinner,
+		:global(.update-embed-spinner) {
 			animation: none;
 		}
 	}
