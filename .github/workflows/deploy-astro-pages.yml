@@ -2,7 +2,7 @@ name: Deploy Astro site to GitHub Pages
 
 on:
   push:
-    branches: [astro-pages]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,9 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      SITE_URL: https://sudovinay01.github.io
-      BASE_PATH: /abmengg.com-Website
-      PUBLIC_NOINDEX: 'true'
+      SITE_URL: https://abmengg.com
+      BASE_PATH: /
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -51,11 +50,8 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Prepare staging output
-        run: |
-          rm -f frontend/dist/CNAME frontend/dist/sitemap.xml
-          touch frontend/dist/.nojekyll
-          printf 'User-agent: *\nAllow: /\n' > frontend/dist/robots.txt
+      - name: Prepare Pages output
+        run: touch frontend/dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
