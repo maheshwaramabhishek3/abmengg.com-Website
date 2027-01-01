@@ -27,23 +27,7 @@ const formatDate = (date: string) =>
 		</div>
 	</section>
 	<section class="container social-updates" id="social-updates">
-		<div class="social-copy">
-			<p class="eyebrow"><span></span> More project updates</p>
-			<h2>
-				<span class="instagram-mark" aria-hidden="true">
-					<svg viewBox="0 0 24 24" fill="none" focusable="false">
-						<rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.5" stroke="currentColor" stroke-width="1.8" />
-						<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
-						<circle cx="17.8" cy="6.5" r="1" fill="currentColor" />
-					</svg>
-				</span>
-				<span>Follow our work on Instagram.</span>
-			</h2>
-			<p>
-				We share additional project highlights and updates on our Instagram profiles.
-				Open a profile to see the latest posts.
-			</p>
-		</div>
+		<h2 class="social-heading">Follow on</h2>
 		<div class="social-links">
 			<a
 				href="https://www.instagram.com/abm_surveyors/"
@@ -61,7 +45,6 @@ const formatDate = (date: string) =>
 					<span class="social-profile-name">ABM Land & Engineering Surveyors</span>
 					<span class="social-profile-handle">@abm_surveyors</span>
 				</span>
-				<span class="social-profile-cta">View profile</span>
 			</a>
 			<a
 				href="https://www.instagram.com/abm_architects_and_engineers/"
@@ -79,7 +62,6 @@ const formatDate = (date: string) =>
 					<span class="social-profile-name">ABM Architects & Engineers</span>
 					<span class="social-profile-handle">@abm_architects_and_engineers</span>
 				</span>
-				<span class="social-profile-cta">View profile</span>
 			</a>
 			<a
 				href="https://www.instagram.com/structural_engineering_india/"
@@ -97,7 +79,6 @@ const formatDate = (date: string) =>
 					<span class="social-profile-name">Structural Engineering India</span>
 					<span class="social-profile-handle">@structural_engineering_india</span>
 				</span>
-				<span class="social-profile-cta">View profile</span>
 			</a>
 		</div>
 	</section>
@@ -439,10 +420,11 @@ const formatDate = (date: string) =>
 		position: relative;
 		overflow: hidden;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.8fr);
-		gap: 2rem;
+		grid-template-columns: minmax(7rem, 0.45fr) repeat(3, minmax(0, 1fr));
+		align-items: center;
+		gap: 1rem;
 		margin-top: 0;
-		padding: clamp(1.5rem, 4vw, 2.75rem);
+		padding: clamp(1.1rem, 2.5vw, 1.75rem);
 		border: 1px solid var(--color-border);
 		border-radius: 0.85rem;
 		background:
@@ -453,72 +435,35 @@ const formatDate = (date: string) =>
 	}
 
 	:global(#main-content > section#social-updates) {
-		padding-inline: clamp(1.5rem, 4vw, 2.75rem);
-		padding-bottom: clamp(1.25rem, 3vw, 2rem);
+		padding-inline: clamp(1.1rem, 2.5vw, 1.75rem);
+		padding-bottom: clamp(1rem, 2vw, 1.5rem);
 	}
 
-	.social-copy,
 	.social-links {
 		position: relative;
 		z-index: 1;
 	}
 
-	.social-copy .eyebrow {
-		margin-bottom: 1rem;
-	}
-
-	.social-copy h2 {
-		display: flex;
-		align-items: center;
-		gap: 0.8rem;
-		margin-bottom: 0.75rem;
+	.social-heading {
+		margin: 0;
 		color: var(--color-blue-dark);
-		font-size: clamp(1.65rem, 3vw, 2.25rem);
-		letter-spacing: -0.05em;
-	}
-
-	.instagram-mark,
-	.social-profile-icon {
-		display: inline-flex;
-		flex: 0 0 auto;
-		align-items: center;
-		justify-content: center;
-		background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 82%, #4f5bd5 100%);
-		color: #fff;
-	}
-
-	.instagram-mark {
-		width: 2.6rem;
-		height: 2.6rem;
-		border-radius: 0.75rem;
-		box-shadow: 0 0.5rem 1.2rem rgb(214 41 118 / 22%);
-	}
-
-	.instagram-mark svg {
-		width: 1.5rem;
-		height: 1.5rem;
-	}
-
-	.social-copy > p:last-child {
-		max-width: 35rem;
-		margin-bottom: 0;
-		color: var(--color-muted);
-		font-size: 0.92rem;
-		line-height: 1.7;
+		font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+		letter-spacing: -0.04em;
 	}
 
 	.social-links {
 		display: grid;
-		align-content: center;
-		gap: 0.7rem;
+		grid-column: 2 / -1;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.45rem;
 	}
 
 	.social-links a {
 		display: grid;
-		grid-template-columns: 2.7rem minmax(0, 1fr) auto;
+		grid-template-columns: 2.2rem minmax(0, 1fr);
 		align-items: center;
-		gap: 0.75rem;
-		padding: 0.7rem 0.8rem;
+		gap: 0.6rem;
+		padding: 0.5rem 0.65rem;
 		border: 1px solid var(--color-border);
 		border-radius: 0.6rem;
 		background: rgb(255 253 248 / 92%);
@@ -529,15 +474,21 @@ const formatDate = (date: string) =>
 	}
 
 	.social-profile-icon {
-		width: 2.7rem;
-		height: 2.7rem;
-		border-radius: 0.65rem;
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		width: 2.2rem;
+		height: 2.2rem;
+		border-radius: 0.55rem;
 		box-shadow: 0 0.35rem 0.8rem rgb(214 41 118 / 18%);
+		background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 82%, #4f5bd5 100%);
+		color: #fff;
 	}
 
 	.social-profile-icon svg {
-		width: 1.55rem;
-		height: 1.55rem;
+		width: 1.3rem;
+		height: 1.3rem;
 	}
 
 	.social-profile-copy {
@@ -560,17 +511,6 @@ const formatDate = (date: string) =>
 		line-height: 1.35;
 	}
 
-	.social-profile-cta {
-		padding: 0.4rem 0.55rem;
-		border-radius: 999px;
-		background: var(--color-surface-soft);
-		color: var(--color-blue-dark);
-		font-size: 0.68rem;
-		font-weight: 750;
-		white-space: nowrap;
-		transition: color 160ms ease, background-color 160ms ease;
-	}
-
 	.social-links a:hover,
 	.social-links a:focus-visible {
 		transform: translateY(-2px);
@@ -584,12 +524,6 @@ const formatDate = (date: string) =>
 		outline-offset: 3px;
 	}
 
-	.social-links a:hover .social-profile-cta,
-	.social-links a:focus-visible .social-profile-cta {
-		background: var(--color-blue-dark);
-		color: #fff;
-	}
-
 	@media (max-width: 1000px) {
 		.updates-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -599,6 +533,39 @@ const formatDate = (date: string) =>
 	@media (max-width: 760px) {
 		.updates-grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.social-updates {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.social-links {
+			grid-column: 1;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.35rem;
+		}
+
+		.social-links a {
+			min-width: 0;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: center;
+			gap: 0.35rem;
+			padding: 0.5rem 0.25rem;
+			text-align: center;
+		}
+
+		.social-profile-icon {
+			width: 1.8rem;
+			height: 1.8rem;
+		}
+
+		.social-profile-name {
+			font-size: 0.72rem;
+			overflow-wrap: anywhere;
+		}
+
+		.social-profile-handle {
+			font-size: 0.62rem;
 		}
 	}
 
@@ -617,18 +584,10 @@ const formatDate = (date: string) =>
 			text-align: left;
 		}
 
-		.social-updates {
-			grid-template-columns: 1fr;
-		}
-
-		.social-copy h2 {
-			align-items: flex-start;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.social-links a,
-		.social-profile-cta {
+		.social-links a {
 			transition: none;
 		}
 
