@@ -795,8 +795,9 @@ const services = [
 
 	.project-stat > span {
 		color: #cbd8e8;
-		font-size: 0.86rem;
+		font-size: clamp(1.3rem, 2.85vw, 2.4rem);
 		font-weight: 650;
+		line-height: 1.15;
 	}
 
 	.gallery-preview-card {
@@ -1052,6 +1053,10 @@ const services = [
 
 		.project-stat strong {
 			font-size: 43.5vw;
+		}
+
+		.project-stat > span {
+			font-size: 5.8vw;
 		}
 	}
 
