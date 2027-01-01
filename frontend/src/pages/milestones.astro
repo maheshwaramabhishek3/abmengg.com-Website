@@ -160,6 +160,40 @@ const milestones = [
 		],
 	},
 ];
+
+const reversedMilestones = [...milestones].reverse();
+
+const emphasizedNames = [
+	'GluPlus Consultants',
+	'VK Laboratories',
+	'IIIT Hyderabad',
+	'Bhuvanagiri Hill',
+	'Cement Corporation of India (CCI)',
+	'Amberpet Bridge',
+	'LN Pharmaceuticals',
+	'Pennar Industries (PEBS Unit)',
+	'DRDO’s Research Center Imarat (APJ RCI)',
+	'BHEL Bridge',
+	'Mancheriyal bowstring girder bridge',
+	'Birla Mandir',
+	'ISKCON temple',
+	'NHAI',
+	'DEW Industries',
+	'South Central Railway',
+	'Microsoft Data Center',
+	'Sterling & Wilson',
+	'Ramagundam Fertilizers and Chemicals Limited',
+	'Maha Shiv Shakti Steel Rolling Mills',
+	'Sanzyme Biologics',
+];
+const emphasizedNameSet = new Set(emphasizedNames);
+const emphasizedNamePattern = new RegExp(
+	`(${[...emphasizedNames]
+		.sort((first, second) => second.length - first.length)
+		.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+		.join('|')})`,
+	'g',
+);
 ---
 
 <SiteLayout
@@ -179,17 +213,24 @@ const milestones = [
 
 	<section class="container milestones-content">
 		<div class="timeline">
-			{[...milestones].reverse().map((milestone) => (
+			{reversedMilestones.map((milestone) => (
 				<article class="milestone">
-					<div class="milestone-year">{milestone.year}</div>
+					<span class="milestone-marker" aria-hidden="true"></span>
 					<div class="milestone-content">
+						<div class="milestone-year">{milestone.year}</div>
 						<h2>{milestone.summary}</h2>
 						{milestone.highlight && <p class="milestone-highlight">{milestone.highlight}</p>}
 						{milestone.groups.map((group) => (
 							<div class="milestone-group">
 								<h3>{group.title}</h3>
 								<ul>
-									{group.items.map((item) => <li>{item}</li>)}
+									{group.items.map((item) => (
+										<li>
+											{item.split(emphasizedNamePattern).map((part) =>
+												emphasizedNameSet.has(part) ? <strong>{part}</strong> : part,
+											)}
+										</li>
+									))}
 								</ul>
 							</div>
 						))}
@@ -199,6 +240,49 @@ const milestones = [
 		</div>
 	</section>
 </SiteLayout>
+
+<script>
+	const timelines = document.querySelectorAll<HTMLElement>('.timeline');
+	const isDesktop = () => window.matchMedia('(min-width: 761px)').matches;
+
+	const updateTimeline = (timeline: HTMLElement) => {
+		const cards = [...timeline.querySelectorAll<HTMLElement>('.milestone')];
+		if (!isDesktop()) {
+			timeline.style.removeProperty('--milestone-timeline-height');
+			cards.forEach((card) => card.style.removeProperty('--milestone-top'));
+			return;
+		}
+
+		let nextTop = 0;
+		let timelineHeight = 0;
+		for (const card of cards) {
+			card.style.setProperty('--milestone-top', `${nextTop}px`);
+			const cardHeight = card.getBoundingClientRect().height;
+			timelineHeight = nextTop + cardHeight;
+			nextTop += cardHeight * 0.75;
+		}
+		timeline.style.setProperty('--milestone-timeline-height', `${timelineHeight}px`);
+	};
+
+	const resizeObserver = new ResizeObserver((entries) => {
+		for (const entry of entries) {
+			const timeline = entry.target.closest<HTMLElement>('.timeline');
+			if (!timeline) throw new Error('A milestone card is outside its timeline.');
+			updateTimeline(timeline);
+		}
+	});
+
+	for (const timeline of timelines) {
+		const cards = timeline.querySelectorAll<HTMLElement>('.milestone');
+		if (cards.length === 0) throw new Error('A milestone timeline has no cards.');
+		cards.forEach((card) => resizeObserver.observe(card));
+		updateTimeline(timeline);
+	}
+
+	window.addEventListener('resize', () => {
+		timelines.forEach(updateTimeline);
+	}, { passive: true });
+</script>
 
 <style>
 	.milestones-intro h1 {
@@ -217,41 +301,72 @@ const milestones = [
 	}
 
 	:global(#main-content > section.container.milestones-content:not(.track-record):not(.hero)) {
-		padding: 1.25rem 1.5rem 1rem;
+		padding: 0;
 		border-radius: 0.75rem;
+		background-color: transparent;
 	}
 
 	.timeline {
-		display: grid;
-		gap: 1.1rem;
+		position: relative;
+		height: var(--milestone-timeline-height, auto);
+	}
+
+	.timeline::before {
+		position: absolute;
+		top: 0.5rem;
+		bottom: 0.5rem;
+		left: 50%;
+		width: 4px;
+		transform: translateX(-50%);
+		background: var(--color-blue-dark);
+		content: '';
+	}
+
+	.milestone-marker {
+		position: absolute;
+		z-index: 1;
+		top: 1.7rem;
+		width: 0.85rem;
+		height: 0.85rem;
+		transform: translateX(-50%);
+		border: 3px solid #fff;
+		border-radius: 50%;
+		background: var(--color-blue-dark);
+		box-shadow: 0 0 0 1px var(--color-blue-dark);
 	}
 
 	.milestone {
-		display: grid;
-		grid-template-columns: 6.5rem minmax(0, 1fr);
-		gap: 1.3rem;
+		position: absolute;
+		top: var(--milestone-top, 0);
+		width: calc(50% - 1.5rem);
+		min-width: 0;
+	}
+
+	.milestone:nth-child(odd) {
+		left: 0;
+	}
+
+	.milestone:nth-child(even) {
+		right: 0;
+	}
+
+	.milestone:nth-child(odd) .milestone-marker {
+		left: calc(100% + 1.5rem);
+		transform: translateX(-50%);
+	}
+
+	.milestone:nth-child(even) .milestone-marker {
+		left: -1.5rem;
+		transform: translateX(-50%);
 	}
 
 	.milestone-year {
-		position: relative;
-		padding-top: 1.4rem;
-		color: var(--color-blue);
-		font-size: 1.25rem;
+		margin-bottom: 0.45rem;
+		color: #116149;
+		font-size: clamp(1.5rem, 2.2vw, 1.8rem);
 		font-weight: 800;
 		letter-spacing: -0.04em;
-	}
-
-	.milestone-year::after {
-		position: absolute;
-		top: 1.95rem;
-		right: -0.8rem;
-		width: 0.6rem;
-		height: 0.6rem;
-		border: 3px solid #fff;
-		border-radius: 50%;
-		background: #3e78b7;
-		box-shadow: 0 0 0 1px #b8cce1;
-		content: '';
+		line-height: 1;
 	}
 
 	.milestone-content {
@@ -266,14 +381,19 @@ const milestones = [
 	}
 
 	.milestone-content h2 {
-		margin-bottom: 0.6rem;
+		margin: 0 0 0.6rem;
 		color: var(--color-blue-dark);
 		font-size: 1.1rem;
 	}
 
 	.milestone-highlight {
 		margin-bottom: 1rem;
-		color: #405b79;
+		padding: 0.7rem 0.9rem;
+		border: 1px solid #ead8aa;
+		border-inline-start: 4px solid #b78627;
+		border-radius: 0.45rem;
+		background: #fff9eb;
+		color: #785000;
 		font-size: 0.9rem;
 		font-weight: 650;
 		line-height: 1.65;
@@ -287,7 +407,7 @@ const milestones = [
 
 	.milestone-group h3 {
 		margin-bottom: 0.5rem;
-		color: var(--color-blue);
+		color: #116149;
 		font-size: 0.86rem;
 	}
 
@@ -296,35 +416,41 @@ const milestones = [
 		gap: 0.4rem;
 		margin: 0;
 		padding-left: 1.2rem;
-		color: #4e5c70;
+		color: #435d53;
 		font-size: 0.87rem;
 		line-height: 1.6;
 	}
 
-	@media (max-width: 620px) {
-		:global(#main-content > section.container.milestones-content:not(.track-record):not(.hero)) {
-			padding: 1rem 0.75rem 0.75rem;
+	@media (max-width: 760px) {
+		.timeline {
+			display: grid;
+			height: auto;
+			gap: 1rem;
+		}
+
+		.timeline::before {
+			left: 0.425rem;
+			transform: none;
+		}
+
+		.milestone:nth-child(odd) .milestone-marker,
+		.milestone:nth-child(even) .milestone-marker {
+			left: calc(0.425rem + 2px - 1.5rem);
+			transform: translateX(-50%);
 		}
 
 		.milestone {
-			grid-template-columns: 1fr;
-			gap: 0.15rem;
-			padding-left: 1rem;
-			border-left: 1px solid #ccd8e5;
-		}
-
-		.milestone-year {
-			padding-top: 0;
-		}
-
-		.milestone-year::after {
-			top: 0.38rem;
+			position: relative;
+			top: auto;
 			right: auto;
-			left: -1.32rem;
+			left: auto;
+			width: calc(100% - 1.5rem);
+			margin-left: 1.5rem;
 		}
 
 		.milestone-content {
 			padding: 1.15rem;
 		}
 	}
+
 </style>
