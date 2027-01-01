@@ -289,26 +289,16 @@ const formatDate = (date: string) =>
 		} finally {
 			spinner.hidden = true;
 			isLoading = false;
+			if (!isComplete) observer.observe(sentinel);
 		}
 	};
 
 	void loadInstagramEmbeds().catch(reportEmbedError);
 
 	let observer: IntersectionObserver;
-	const handleUserScroll = () => {
-		if (!isComplete && !isLoading) observer.observe(sentinel);
-	};
-	const handleKeyboardScroll = (event: KeyboardEvent) => {
-		if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) {
-			handleUserScroll();
-		}
-	};
 	const stopObserving = () => {
 		isComplete = true;
 		observer.disconnect();
-		window.removeEventListener('wheel', handleUserScroll);
-		window.removeEventListener('touchmove', handleUserScroll);
-		window.removeEventListener('keydown', handleKeyboardScroll);
 	};
 
 	observer = new IntersectionObserver(
@@ -326,10 +316,7 @@ const formatDate = (date: string) =>
 		},
 		{ rootMargin: '200px 0px' },
 	);
-	if (window.scrollY > 0) observer.observe(sentinel);
-	window.addEventListener('wheel', handleUserScroll, { passive: true });
-	window.addEventListener('touchmove', handleUserScroll, { passive: true });
-	window.addEventListener('keydown', handleKeyboardScroll);
+	if (!isComplete) observer.observe(sentinel);
 </script>
 
 <style>
