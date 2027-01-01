@@ -221,6 +221,15 @@ summary {
 	color: var(--color-surface-cool);
 }
 
+.site-header .brand-name > .brand-caption {
+	color: #f3c969;
+	font-size: 0.62rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.2;
+	text-transform: none;
+}
+
 .header-inner {
 	display: flex;
 	min-height: 5.25rem;
